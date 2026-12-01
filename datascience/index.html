@@ -6,8 +6,8 @@
 <title data-rh="true">PureSkill.gg Data Science | PureSkill.gg Docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.pureskill.gg/img/social-card.png"><meta data-rh="true" name="twitter:image" content="https://docs.pureskill.gg/img/social-card.png"><meta data-rh="true" property="og:url" content="https://docs.pureskill.gg/datascience/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="PureSkill.gg Data Science | PureSkill.gg Docs"><meta data-rh="true" name="description" content="Free, tick-level Counter-Strike 2 match data for research and development, what the data set holds, how to get it from AWS Data Exchange, and how to read it."><meta data-rh="true" property="og:description" content="Free, tick-level Counter-Strike 2 match data for research and development, what the data set holds, how to get it from AWS Data Exchange, and how to read it."><link data-rh="true" rel="icon" href="https://csgo.cdn.pureskill.app/17.2.0/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.pureskill.gg/datascience/"><link data-rh="true" rel="alternate" href="https://docs.pureskill.gg/datascience/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.pureskill.gg/datascience/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Science","item":"https://docs.pureskill.gg/datascience/"}]}</script><link rel="preconnect" href="https://csgo.pureskill.gg/_ph">
 <script>!function(t,e){var o,s,r,a;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,n,p){function c(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(r=t.createElement("script")).type="text/javascript",r.async=!0,r.src=n.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(a=t.getElementsByTagName("script")[0]).parentNode.insertBefore(r,a);var g=e;for(void 0!==p?g=e[p]=[]:p="posthog",g.people=g.people||[],g.toString=function(t){var e="posthog";return"posthog"!==p&&(e+="."+p),t||(e+=" (stub)"),e},g.people.toString=function(){return g.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),s=0;s<o.length;s++)c(g,o[s]);e._i.push([i,n,p])},e.__SV=1)}(document,window.posthog||[]),posthog.init("phc_nvAASNi9srHopWYDZKDjWsBacjqtE270dcE0F73LnDd",{api_host:"https://csgo.pureskill.gg/_ph",id:"default"})</script>
 <meta name="google-site-verification" content="tkpOWdJq8VIcr1N6fkMTOoC4heDB_00B4pv__07hvLI"><link rel="stylesheet" href="/assets/css/styles.3cdb69fe.css">
-<script src="/assets/js/runtime~main.02dfb72d.js" defer="defer"></script>
-<script src="/assets/js/main.fc9da07c.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.85ffa484.js" defer="defer"></script>
+<script src="/assets/js/main.1504565c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -20,11 +20,10 @@
 Counter-Strike 2 (CS2) match data from matchmaking, FACEIT, and other
 third-parties.
 Contains full player telemetry and timestamped game events.
-A new revision is published every day. In revisions from 2026-08-04 onward,
-each match is 42 data files plus an index object; revisions still retained from
-before then carry 30 data files per match. Newer revisions deliver each match
-as one zip of its files. The <a class="" href="/datascience/adx/cs2/csds/">data set page</a> covers both
-changes.</p>
+A new revision is published every day. Each match is one zip of 56 files: 55
+channel files plus an index object. Older revisions in the window hold fewer
+channels, and those through 2026-10-12 deliver the files loose, apart from the last few matches of 2026-10-12; the
+<a class="" href="/datascience/old/#what-older-revisions-hold">archive</a> says what each holds.</p>
 <p>The data set carried Counter-Strike: Global Offensive (CS<!-- -->:GO<!-- -->) data until CS2
 replaced the game in 2023. Those revisions are no longer retained. The
 <a class="" href="/datascience/old/">archive</a> keeps the pages that described them.</p>
@@ -56,7 +55,8 @@ for using the cloud provider&#x27;s storage and bandwidth.</p>
 about a year old are revoked and emptied in a batch about once a year, most
 recently in July 2026. So the data set holds a window of one to two years
 rather than a growing archive: about a year just after a prune, growing until
-the next. On 2026-10-09 it held 408 daily revisions covering 2025-07-19 onward.</p>
+the next. On 2026-11-21 it held 447 daily revisions, from 2025-07-19 to
+2026-11-20.</p>
 <p>If you need a particular stretch of time, export it rather than assuming it
 will still be there. Pruned revisions are archived for our own records. If you
 have a good reason to need one back, <a href="mailto:contact@pureskill.gg" target="_blank" rel="noopener noreferrer" class="">contact us</a> and we may be able to
@@ -163,31 +163,31 @@ exported.</p>
 <p><a href="https://github.com/pureskillgg/makenew-pyskill/blob/master/notebooks/tutorial/7%20-%20Getting%20csds%20data%20from%20the%20ADX.ipynb" target="_blank" rel="noopener noreferrer" class="">Step 7 of the tutorial</a> can help you estimate your costs.
 We provide the measurements below for convenience,
 but we do not guarantee their accuracy or applicability to your AWS account.</p>
-<p>Measured on the production data set on 2026-10-09:</p>
-<table><thead><tr><th>What</th><th>How big</th></tr></thead><tbody><tr><td>One match</td><td>about 10 MB across 43 objects if processed since 2026-10-06; 30 to 40 MB before 2026-10-05; about 26 MB on 2026-10-05, a mix</td></tr><tr><td>One recent daily revision</td><td>usually 60 to 150 matches, roughly 0.6 to 1.5 GB in 2,500 to 6,500 objects; a few days hold over 1,000</td></tr><tr><td>The whole retained window</td><td>408 daily revisions, 37,881 matches, 1.37 TB; <a class="" href="/datascience/adx/cs2/csds/revision-stats">Revision Stats</a> has each day&#x27;s size and count</td></tr></tbody></table>
+<p>Measured on the production data set on 2026-11-21:</p>
+<table><thead><tr><th>What</th><th>How big</th></tr></thead><tbody><tr><td>One match</td><td>about 15 MB, one zip of 56 files, since 2026-11-15; older matches differ (<a class="" href="/datascience/old/#what-older-revisions-hold">archive</a>)</td></tr><tr><td>One recent daily revision</td><td>usually 400 to 650 matches, one object a match; about 6 to 10 GB since 2026-11-15, 11 to 15 GB before; a backlog makes a few days bigger</td></tr><tr><td>The whole retained window</td><td>447 daily revisions, 74,334 matches, 2.04 TB; <a class="" href="/datascience/adx/cs2/csds/revision-stats">Revision Stats</a> has each day&#x27;s size and count</td></tr></tbody></table>
 <p>Exporting from the AWS Data Exchange writes those objects into an S3 bucket you
 own, so you pay per object written and then for storing them. Pulling them out
 of AWS afterwards adds data transfer. Check the current <a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer" class="">S3 pricing</a> for your
 region before starting a large export; the object count matters as much as the
-byte count. Newer revisions deliver each match as one zip, so a match is one
-object instead of 43; the bytes are about the same, since the zip stores its
-files as they are and adds only a few KB of headers.</p>
+byte count. From the 2026-10-13 revision on, each match comes as one zip, so a
+match is one object instead of 31 or 43; the bytes are about the same, since
+the zip stores its files as they are and adds only a few KB of headers.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-should-i-optimize-my-costs">How should I optimize my costs?<a href="#how-should-i-optimize-my-costs" class="hash-link" aria-label="Direct link to How should I optimize my costs?" title="Direct link to How should I optimize my costs?" translate="no">​</a></h3>
 <p>The data set is structured to help you control and optimize your costs.
-It is split into daily revisions which may be exported individually. In older
-revisions the data within a match is split by channel, so you can take only the
-channels you need; in newer ones a match is one zip, which cuts the objects you
-pay for 43-fold but comes whole.</p>
+It is split into daily revisions which may be exported individually. In
+revisions through 2026-10-12 the data within a match is split by channel, so
+you can take only the channels you need; from 2026-10-13 a match is one zip, which
+cuts the objects you pay for to one a match but comes whole.</p>
 <p>Consider these steps:</p>
 <ol>
 <li class="">AWS has a free tier which
 may reduce or eliminate the cost to get started.</li>
 <li class=""><strong>Skip <code>player_vector</code> and <code>player_status</code> unless you need per-tick
-telemetry.</strong> They are about 7 MB of a recent match&#x27;s 10 MB. Every other
-channel put together is under 3 MB, so leaving them out cuts the bytes by
-about two thirds, though the object count barely changes. That works on
-revisions of loose files; a zipped match carries them, and you can delete
-them after unzipping.</li>
+telemetry.</strong> <code>player_vector</code> alone is about 9 MB of a recent match&#x27;s 15 MB;
+every other channel put together is about 6 MB. On revisions of loose files,
+leaving the two out cuts the bytes by two thirds or more, though the object
+count barely changes. A zipped match carries them, and you can delete them
+after unzipping.</li>
 <li class="">Estimate how much data you actually need by starting with one day.
 Remember that one revision is one day worth of data.</li>
 <li class="">Be careful when exporting a large number of revisions at once.
