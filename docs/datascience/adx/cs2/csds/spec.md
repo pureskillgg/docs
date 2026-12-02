@@ -1510,7 +1510,9 @@ is_on_screen = is_line & is_in_fov_16_9 & (viewer_blind_seconds < 2)
 ```
 
 40 units of smoke and 2 seconds of blindness are the settings the method was
-measured with. The strict readings need no formula: `smoke_distance == 0` for
+measured with. `fillna(0)` treats a match without smoke data
+(`smoke_distance` null, `smoke_voxel` not available) as having no smoke; drop
+rows where `smoke_distance` is null to leave those matches out instead. The strict readings need no formula: `smoke_distance == 0` for
 no smoke at all, and `is_in_fov_4_3` for on screen whatever the monitor.
 [pureskillgg-csgo-dsdk](https://pypi.org/project/pureskillgg-csgo-dsdk/) 3.7.0
 and later add both measures with
