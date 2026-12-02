@@ -210,6 +210,8 @@ t_starters_score_final,INTEGER,,True,,,,,header,header
 unique_steamids,INTEGER,,True,,,,,header,header
 providence,VARCHAR,,True,,,,,header,header
 number_of_points,INTEGER,,True,,,,,header,header
+visibility_map_version,VARCHAR,,True,"The map geometry player_visibility was computed against, as <map_name>/<n>. Null where it wasn't computed.",From converter 9.0.6.,,,header,header
+visibility_source,VARCHAR,,True,"What that geometry is: collision_model, the game's own collision model. Null where player_visibility wasn't computed.",From converter 9.0.6.,,,header,header
 round,INTEGER,,False,,,,,hostage_state,multi_event
 tick,INTEGER,,False,,,,,hostage_state,multi_event
 entity_id,INTEGER,,False,The hostage.,Names a hostage within one round; hostages are created again each round.,,,hostage_state,multi_event
@@ -792,6 +794,33 @@ aim_punch_pitch,DECIMAL,,True,"Recoil kick on the aim's pitch from the player's 
 aim_punch_yaw,DECIMAL,,True,"Recoil kick on the aim's yaw from the player's shots, in degrees.","Null unless the player fired within the last second (64 ticks), counting the shot's own tick. From parser 6.0.0.",,,player_vector,telemetry
 player_id_fixed,INTEGER,,True,Calculated from steam_id and player_id in player_personal. Merging done on round and player_id,Merged from another channel. Null where no source row matches.,,,player_vector,telemetry
 team_code,INTEGER,,True,,Merged from another channel. Null where no source row matches.,,,player_vector,telemetry
+round,INTEGER,,True,,From converter 9.0.6.,,,player_visibility,telemetry
+tick,INTEGER,,True,,From converter 9.0.6.,,,player_visibility,telemetry
+viewer_id,INTEGER,,True,player_id of the player whose eye it is.,From converter 9.0.6.,,,player_visibility,telemetry
+target_id,INTEGER,,True,player_id of the enemy looked for.,From converter 9.0.6.,,,player_visibility,telemetry
+points_mask,INTEGER,,True,Which of the target's nine body points have no wall between them and the viewer's eye: bit j set when point j is clear. 1 to 511.,From converter 9.0.6.,,,player_visibility,telemetry
+points_clear,INTEGER,,True,"How many of the nine body points are clear, 1 to 9.",From converter 9.0.6.,,,player_visibility,telemetry
+is_head_clear,BOOLEAN,,True,"Any of the three head points (0, 7, and 8) is clear.",From converter 9.0.6.,,,player_visibility,telemetry
+smoke_distance,DECIMAL,,True,Units of the line from the viewer's eye to the middle of the clear points that pass through smoke. 0 is none; null when the match has no smoke data.,From converter 9.0.6.,,,player_visibility,telemetry
+is_in_fov_4_3,BOOLEAN,,True,"A clear point is inside the viewer's view at 4:3, narrowed by zoom when scoped and cut to a sniper scope's lens.",From converter 9.0.6.,,,player_visibility,telemetry
+is_in_fov_16_9,BOOLEAN,,True,The same at 16:9.,From converter 9.0.6.,,,player_visibility,telemetry
+viewer_blind_seconds,DECIMAL,,True,Seconds of flash blindness the viewer still has; 0 when none.,From converter 9.0.6.,,,player_visibility,telemetry
+second,DECIMAL,,True,,From converter 9.0.6.,,,player_visibility,telemetry
+viewer_id_fixed,INTEGER,,True,player_id_fixed of the viewer.,Merged from another channel. Null where no source row matches.,,,player_visibility,telemetry
+target_id_fixed,INTEGER,,True,player_id_fixed of the target.,Merged from another channel. Null where no source row matches.,,,player_visibility,telemetry
+round,INTEGER,,True,,From converter 9.0.7.,,,player_visibility_notice,single_event
+tick,INTEGER,,True,"The start: the first tick the enemy is on the viewer's screen after emerging (a new line after 1.5 seconds with none, on screen within 2 ticks).",From converter 9.0.7.,,,player_visibility_notice,single_event
+viewer_id,INTEGER,,True,,From converter 9.0.7.,,,player_visibility_notice,single_event
+target_id,INTEGER,,True,,From converter 9.0.7.,,,player_visibility_notice,single_event
+start_angle,DECIMAL,,True,Degrees from the viewer's crosshair to the target's head at the start.,From converter 9.0.7.,,,player_visibility_notice,single_event
+is_pre_aimed,BOOLEAN,,True,start_angle is 3 degrees or less; the turn columns are null.,From converter 9.0.7.,,,player_visibility_notice,single_event
+is_far_off_crosshair,BOOLEAN,,True,start_angle is over 40 degrees; the turn columns are null.,From converter 9.0.7.,,,player_visibility_notice,single_event
+turn_toward_tick,INTEGER,,True,First tick within 1.5 seconds by which the viewer's own turn closed the angle to the target's head by at least 3 degrees or 30% of start_angle within 8 ticks. Null when none.,From converter 9.0.7.,,,player_visibility_notice,single_event
+turn_away_tick,INTEGER,,True,The same turn opening the angle: the control. Null when none.,From converter 9.0.7.,,,player_visibility_notice,single_event
+aimed_shot_tick,INTEGER,,True,First tick within 1.5 seconds the viewer fired a gun with the target within 10 degrees of the crosshair. Null when none.,From converter 9.0.7.,,,player_visibility_notice,single_event
+second,DECIMAL,,True,,From converter 9.0.7.,,,player_visibility_notice,single_event
+viewer_id_fixed,INTEGER,,True,player_id_fixed of the viewer.,Merged from another channel. Null where no source row matches.,,,player_visibility_notice,single_event
+target_id_fixed,INTEGER,,True,player_id_fixed of the target.,Merged from another channel. Null where no source row matches.,,,player_visibility_notice,single_event
 round,INTEGER,,False,,,,,rank_update,single_event
 tick,INTEGER,,False,,,,,rank_update,single_event
 player_id,INTEGER,,False,,,,,rank_update,single_event

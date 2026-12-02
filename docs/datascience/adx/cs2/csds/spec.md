@@ -7,11 +7,14 @@ sidebar_position: 1
 Documentation for CSDS channels built by FPS Critic, Inc.
 
 One match is published as a JSON index object named `csds` plus one file per
-channel, 55 in all, for 56 files per match, delivered as one zip. The index
+channel, 57 in all, for 58 files per match, delivered as one zip. The index
 lists the channels, where each one sits, and what columns it declares. Every
 channel file is [Apache Parquet], `header` included.
 
-This document describes the 55 channels published since 2026-10-16. Older
+This document describes the 57 channels published since converter 9.0.7
+(`header.ppp_version`). Matches from 2026-10-16 until then hold 55: all but
+`player_visibility` and `player_visibility_notice`, the two channels the
+converter computes itself. Older
 revisions in the window hold fewer, as do 4,891 older matches in the 2026-10-17
 revision, and those through 2026-08-02 a different set of 30, described in the [archived spec](/datascience/old/cs2/csds/spec); the
 [archive](/datascience/old/#what-older-revisions-hold) says what each revision holds, and the
@@ -480,6 +483,12 @@ and how the recording went:
   is incomplete. Before parser 7.2.0 (2026-11-03) a demo cut in the
   middle of a message was rejected instead and not delivered.
 
+From converter 9.0.6, `visibility_map_version` names the map geometry
+[`player_visibility`](#player_visibility---telemetry) was computed against, as
+`<map_name>/<n>`, and `visibility_source` says what that geometry is:
+`collision_model`, the game's own collision model. Both are null where the
+channel wasn't computed.
+
 | Col Name                   | Type    | Nullable | Origin              | Dependents                                                                                       | Merge Keys |
 | -------------------------- | ------- | -------- | ------------------- | ------------------------------------------------------------------------------------------------ | ---------- |
 | magic                      | string  | False    | replay              |                                                                                                  |            |
@@ -525,6 +534,8 @@ and how the recording went:
 | unique_steamids            | int64   | True     | calculated          | player_personal:steam_id                                                                         |            |
 | providence                 | string  | True     | calculated          | metademo:providence                                                                              |            |
 | number_of_points           | int64   | True     | calculated          | shape of all data frames                                                                         |            |
+| visibility_map_version     | string  | True     | calculated          | header:map_name, header:match_date                                                               |            |
+| visibility_source          | string  | True     | calculated          | header:map_name, header:match_date                                                               |            |
 
 ## hostage_state - multi_event
 
@@ -1470,6 +1481,193 @@ counting the shot's own tick.
 | aim_punch_yaw         | float64 | True     | replay |            |                            |
 | player_id_fixed       | int8    | True     | merged |            | player_id, round, steam_id |
 | team_code             | int8    | True     | merged |            | round, player_id           |
+
+## player_visibility - telemetry
+
+Event that triggers this channel: none
+
+The converter computes this channel itself, from `player_vector`,
+`player_status`, `player_blind`, `smoke_voxel`, and the map's geometry; it is
+not read from the demo. From converter 9.0.6.
+
+**One row** is one tick, one viewer, and one target, both alive and on
+opposite teams, where at least one of the target's nine body points has no
+wall between it and the viewer's eye. No row means walls hide the whole
+target, or one of the two is dead. Rows have a direction: A to B and B to A
+are separate rows. Every tick of every round is covered, and rows are sorted by
+`viewer_id`, `target_id`, and `tick`. A row's positions are in `player_vector`
+on the same `tick` and `player_id` (`viewer_id` or `target_id`).
+
+**Layers, not verdicts.** The channel stores what was measured: which body
+points are clear of walls, how much smoke is on the line, whether a clear point
+is inside the viewer's view, and how long the viewer stays blind. "A line" and
+"on screen" are formulas over those layers, with thresholds you choose:
+
+```python
+is_line      = smoke_distance.fillna(0) < 40
+is_on_screen = is_line & is_in_fov_16_9 & (viewer_blind_seconds < 2)
+```
+
+40 units of smoke and 2 seconds of blindness are the settings the method was
+measured with. The strict readings need no formula: `smoke_distance == 0` for
+no smoke at all, and `is_in_fov_4_3` for on screen whatever the monitor.
+[pureskillgg-csgo-dsdk](https://pypi.org/project/pureskillgg-csgo-dsdk/) 3.7.0
+and later add both measures with
+`add_visibility_measures(player_visibility)`, and
+`visibility_spans(player_visibility, measure="is_on_screen")` gives one row per
+unbroken stretch of ticks: `round`, `viewer_id`, `target_id`, `tick`,
+`end_tick`, `duration`, `max_points_clear`, and `is_head_clear`.
+
+**The nine body points** sit on the target, at heights above its feet. The eye
+height is `view_offset_z`, or `64 - 18 * duck_amount` where a match lacks it.
+Sideways is across the viewer's line to the target, positive to the viewer's
+left. Bit j of `points_mask` is set when point j is clear.
+
+| Bit  | Point             | Height             | Sideways |
+| ---- | ----------------- | ------------------ | -------- |
+| 0    | head              | eye height         | 0        |
+| 1    | stomach           | 0.62 of eye height | 0        |
+| 2    | feet              | 12 units           | 0        |
+| 3, 4 | shoulders         | 0.80 of eye height | +14, -14 |
+| 5, 6 | hips              | 0.28 of eye height | +8, -8   |
+| 7, 8 | sides of the head | eye height         | +5, -5   |
+
+**How it is measured.** Rays run from the viewer's eye to each body point
+through the map's collision model, the geometry the game itself uses for
+movement and bullets. Doors, props, and other players' bodies don't block. The
+view is 90 degrees across at 4:3 and 106.26 degrees at 16:9, narrowed by
+`zoom_level` while `player_status.is_scoped`, and with a sniper rifle (AWP,
+SSG 08, SCAR-20, and G3SG1) cut to the scope's lens, a centered circle 0.848
+of the screen's half-height across. Smoke is measured along the straight line
+from the eye to the middle of the clear points, through the smoke cells in
+`smoke_voxel`; `smoke_distance` is null when the match has no smoke data.
+`viewer_blind_seconds` comes from `player_blind`: the `tick` of the last flash
+plus its `blind_duration`.
+
+**How well it agrees with the game.** The method was checked against CS2's own
+rendered pictures and against the match data:
+
+- The rays find a line for 99.2% of clean bullet hits and 99.1% of clean gun
+  kills, on 7 maps.
+- Against what the game drew on de_mirage, it misses 4% of the lines that
+  were visible, and 7% of the lines it finds showed nothing on the screen; for
+  lines with only one clear point, 29% showed nothing. `points_clear >= 2`
+  is the stricter reading.
+- Scoped views agree with the game's pictures on 100% of 187 scoped pairs.
+- Smoke is the weakest layer. Each smoke is modeled at its final shape for its
+  whole life, though the game's smoke grows and thins, and HE grenades that
+  clear smoke aren't modeled. Against kills the game flags as through smoke, it
+  finds smoke on the line for 74.5%.
+- Positions are the server's on the tick, not what a player's own screen
+  showed.
+
+**Maps.** The channel is computed on 13 maps: cs_office, de_ancient,
+de_anubis, de_cache, de_cbble, de_dust2, de_inferno, de_mirage, de_nuke,
+de_overpass, de_poseidon, de_train, and de_vertigo. On any other map it has no
+rows and its index entry says `available: false`, and `header.visibility_map_version`
+and `header.visibility_source` are null, so "nobody could see anybody" can be
+told from "not measured". Each map's geometry has a version; a match uses the
+latest version whose start date is at or before its `header.match_date`, and
+`header.visibility_map_version` names it. A CS2 update that changes a map's
+geometry gets a new version.
+
+| Map         | Version       | Valid from    |
+| ----------- | ------------- | ------------- |
+| cs_office   | cs_office/1   | the beginning |
+| de_ancient  | de_ancient/1  | the beginning |
+| de_anubis   | de_anubis/1   | the beginning |
+| de_cache    | de_cache/1    | the beginning |
+| de_cbble    | de_cbble/1    | the beginning |
+| de_dust2    | de_dust2/1    | the beginning |
+| de_inferno  | de_inferno/1  | the beginning |
+| de_mirage   | de_mirage/1   | the beginning |
+| de_nuke     | de_nuke/1     | the beginning |
+| de_overpass | de_overpass/1 | the beginning |
+| de_poseidon | de_poseidon/1 | the beginning |
+| de_train    | de_train/1    | the beginning |
+| de_vertigo  | de_vertigo/1  | the beginning |
+
+The channel is small: a median of about 0.3 MB a match, about 2,000 rows a
+round.
+
+| Col Name             | Type    | Nullable | Origin     | Dependents                                                                                                                                                                                                                                                       | Merge Keys                                     |
+| -------------------- | ------- | -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| round                | int64   | True     | calculated | player_vector:round                                                                                                                                                                                                                                              |                                                |
+| tick                 | int64   | True     | calculated | player_vector:tick                                                                                                                                                                                                                                               |                                                |
+| viewer_id            | int64   | True     | calculated | player_vector:player_id, player_vector:team_code, player_status:health                                                                                                                                                                                           |                                                |
+| target_id            | int64   | True     | calculated | player_vector:player_id, player_vector:team_code, player_status:health                                                                                                                                                                                           |                                                |
+| points_mask          | int64   | True     | calculated | player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:duck_amount, player_vector:view_offset_z, header:map_name, header:match_date, map:collision_model                                                                                   |                                                |
+| points_clear         | int64   | True     | calculated | points_mask                                                                                                                                                                                                                                                      |                                                |
+| is_head_clear        | bool    | True     | calculated | points_mask                                                                                                                                                                                                                                                      |                                                |
+| smoke_distance       | float64 | True     | calculated | points_mask, smoke_voxel:\*, grenade_state:event_type, grenade_state:tick                                                                                                                                                                                        |                                                |
+| is_in_fov_4_3        | bool    | True     | calculated | points_mask, player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang, player_vector:view_offset_z, player_vector:duck_amount, player_status:is_scoped, player_status:zoom_level, player_vector:weapon_code |                                                |
+| is_in_fov_16_9       | bool    | True     | calculated | points_mask, player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang, player_vector:view_offset_z, player_vector:duck_amount, player_status:is_scoped, player_status:zoom_level, player_vector:weapon_code |                                                |
+| viewer_blind_seconds | float64 | True     | calculated | player_blind:tick, player_blind:blind_duration                                                                                                                                                                                                                   |                                                |
+| second               | float64 | True     | calculated | tick, tick_rate                                                                                                                                                                                                                                                  |                                                |
+| viewer_id_fixed      | int64   | True     | merged     |                                                                                                                                                                                                                                                                  | viewer_id, tick, player_vector:player_id_fixed |
+| target_id_fixed      | int64   | True     | merged     |                                                                                                                                                                                                                                                                  | target_id, tick, player_vector:player_id_fixed |
+
+## player_visibility_notice - single_event
+
+Event that triggers this channel: none
+
+The converter computes this channel from
+[`player_visibility`](#player_visibility---telemetry), `player_vector`, and
+`weapon_fire`. From converter 9.0.7. It is available exactly when
+`player_visibility` is.
+
+**One row** is a start: the first tick an enemy is on a viewer's screen after
+the enemy emerged. Emerged means the pair had no line for 1.5 seconds before,
+and the target was on screen within 2 ticks of the line's first tick. A moment
+where the viewer's own view swept onto an enemy that already had a line is not
+a row. "A line" and "on screen" are the formulas above, at their defaults: 40
+units of smoke, the 16:9 view, and 2 seconds of blindness.
+
+From the start, for 1.5 seconds, the row says how the viewer reacted:
+
+- `turn_toward_tick` is the first tick by which the viewer's own turn closed
+  the angle from the crosshair to the target's head by at least 3 degrees or
+  30% of `start_angle`, whichever is larger, within 8 ticks. The target is held
+  still from tick to tick, so an enemy walking into a still crosshair counts for
+  nothing.
+- `turn_away_tick` is the same turn opening the angle. It is the control: a
+  viewer who hasn't noticed turns toward and away about equally, so the
+  difference between the two is what seeing the enemy added.
+- `aimed_shot_tick` is the first tick the viewer fired a gun with the target
+  within 10 degrees of the crosshair.
+
+Each is null when it didn't happen within 1.5 seconds, or when either player
+died first. A start already within 3 degrees of the crosshair is pre-aimed
+(`is_pre_aimed`), and one more than 40 degrees off is at the edge of the screen
+(`is_far_off_crosshair`); both are rows, with the two turn columns null.
+
+**Read it as reaction, not noticing.** A turn is a lower bound: a viewer who
+notices and holds still isn't counted. Players also turn toward where an enemy
+is about to appear, so in the first 125 milliseconds, too soon for a reaction,
+12.3% of starts already have a turn toward against 8.0% away. On 274 Premier
+matches, 65.4% of the starts the rule applies to have a turn toward the enemy
+within 1.5 seconds, against 42.2% away; the first aimed shot came at a median
+of 531 milliseconds for viewers under 5,000 Premier rating and 422 milliseconds
+at 20,000 and up. Every constant here is fixed: a better rule later would be a
+new channel or new columns.
+
+About 430 rows a match.
+
+| Col Name             | Type    | Nullable | Origin     | Dependents                                                                                                                                                            | Merge Keys                                                    |
+| -------------------- | ------- | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| round                | int64   | True     | calculated | player_visibility:round                                                                                                                                               |                                                               |
+| tick                 | int64   | True     | calculated | player_visibility:smoke_distance, player_visibility:is_in_fov_16_9, player_visibility:viewer_blind_seconds, player_visibility:tick                                    |                                                               |
+| viewer_id            | int64   | True     | calculated | player_visibility:viewer_id                                                                                                                                           |                                                               |
+| target_id            | int64   | True     | calculated | player_visibility:target_id                                                                                                                                           |                                                               |
+| start_angle          | float64 | True     | calculated | player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang, player_vector:view_offset_z, player_vector:duck_amount |                                                               |
+| is_pre_aimed         | bool    | True     | calculated | start_angle                                                                                                                                                           |                                                               |
+| is_far_off_crosshair | bool    | True     | calculated | start_angle                                                                                                                                                           |                                                               |
+| turn_toward_tick     | int64   | True     | calculated | player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang                                                         |                                                               |
+| turn_away_tick       | int64   | True     | calculated | player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang                                                         |                                                               |
+| aimed_shot_tick      | int64   | True     | calculated | player_vector:x_pos, player_vector:y_pos, player_vector:z_pos, player_vector:theta_ang, player_vector:phi_ang, weapon_fire:tick, weapon_fire:weapon_name              |                                                               |
+| second               | float64 | True     | calculated | tick, tick_rate                                                                                                                                                       |                                                               |
+| viewer_id_fixed      | int64   | True     | merged     |                                                                                                                                                                       | viewer_id, target_id, tick, player_visibility:viewer_id_fixed |
+| target_id_fixed      | int64   | True     | merged     |                                                                                                                                                                       | viewer_id, target_id, tick, player_visibility:target_id_fixed |
 
 ## rank_update - single_event
 

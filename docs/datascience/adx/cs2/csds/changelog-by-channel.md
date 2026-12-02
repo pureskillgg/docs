@@ -119,6 +119,7 @@ Dates are the day (UTC) a change reached production.
 
 ## header
 
+- **2026-12-02**, columns added: `visibility_map_version`, `visibility_source`. `visibility_map_version` names the map geometry `player_visibility` was computed against (`<map_name>/<n>`), and `visibility_source` what it is (`collision_model`). Both strings, null where the channel wasn't computed.
 - **2026-10-16**, columns added: `round_time`, `objective`. `round_time` is the round length in seconds that the game itself reports (115 on most maps, 90 in wingman), nullable. It is the value most of the match's rounds started with. It is not always `round_time_defuse` times 60: on FACEIT and league servers the first round starts under a warmup configuration (two minutes) and the match rules (1.92 minutes, 115 seconds) are applied a few thousand ticks in, so `round_time_defuse` can hold the warmup value while `round_time` holds the one the match was played with. `objective` is what the map asks of the players: `bomb`, `hostage`, `none` or `both`, nullable. Matches processed before this date have both as null or missing.
 - **2026-10-16**, column added: `patch_version`. Integer: the network protocol of the game build that recorded the demo (14176 to 14181 on the matches checked). `build_num` is the game build. This is a real value, unlike the old `network_protocol` column, which was always 1234 and was removed in parser 5.6.0.
 - **2026-10-16**, columns added: `is_pov_recording`, `is_truncated`. Booleans. `is_pov_recording` is true for a recording made on a player's own computer rather than on a server. `is_truncated` is true when the demo ended early: every table holds what the demo reached, and the match is incomplete. Until parser 7.2.0 (2026-11-03), a demo cut in the middle of a message was rejected instead and not delivered.
@@ -374,6 +375,14 @@ Dates are the day (UTC) a change reached production.
 - **2026-06-07**, fixes: `player_id`. When a round records the same `player_id` for two players, the player's controller id is used instead. A match that would still have duplicate `tick` and `player_id_fixed` rows fails processing and is not published.
 - **2026-06-05**, fixes: `team_code`. Matches with a bot takeover are published; they used to fail processing.
 - **2026-04-29**, columns removed: `x_aimpunch`, `y_aimpunch`, `aim_punch_angle_vel_x`, `aim_punch_angle_vel_y`, `aim_punch_angle_vel_z`. The aim-punch columns are no longer written.
+
+## player_visibility
+
+- **2026-12-02**, channel added. Two channels the converter computes itself, from the other channels and each map's collision model. `player_visibility` (telemetry) has a row for every tick, viewer, and enemy whose body walls don't wholly hide, with which of nine body points are clear, the smoke on the line, whether a clear point is in the viewer's view at 4:3 and 16:9 (scopes included), and the viewer's remaining flash blindness; "a line" and "on screen" are formulas over those layers, which pureskillgg-csgo-dsdk 3.7.0's `add_visibility_measures` adds. `player_visibility_notice` (single event) has a row each time an enemy emerges on a viewer's screen, with the angle to the crosshair and when the viewer turned toward the enemy, turned away, and fired at them. Both are computed on 13 maps; on any other, they are empty and `available: false`. See the [spec](./spec.md#player_visibility---telemetry).
+
+## player_visibility_notice
+
+- **2026-12-02**, channel added. Two channels the converter computes itself, from the other channels and each map's collision model. `player_visibility` (telemetry) has a row for every tick, viewer, and enemy whose body walls don't wholly hide, with which of nine body points are clear, the smoke on the line, whether a clear point is in the viewer's view at 4:3 and 16:9 (scopes included), and the viewer's remaining flash blindness; "a line" and "on screen" are formulas over those layers, which pureskillgg-csgo-dsdk 3.7.0's `add_visibility_measures` adds. `player_visibility_notice` (single event) has a row each time an enemy emerges on a viewer's screen, with the angle to the crosshair and when the viewer turned toward the enemy, turned away, and fired at them. Both are computed on 13 maps; on any other, they are empty and `available: false`. See the [spec](./spec.md#player_visibility---telemetry).
 
 ## rank_update
 

@@ -98,7 +98,7 @@ csds/
       csds               the index object: gzipped JSON
       bomb_action        one Parquet file per channel
       bomb_defuse
-      …                  55 channels in all
+      …                  57 channels in all
 ```
 
 - **A match zip** is `csds/YYYY/MM/DD/<id>.zip`. Its entries are the match's
@@ -120,8 +120,9 @@ csds/
   [The player tables](./spec.md#the-player-tables) in the spec).
 - **The index object** is JSON compressed with gzip:
   `json.loads(gzip.decompress(open(path, "rb").read()))`.
-- **Object counts.** A match is one zip holding 56 files: 55 channel files and
-  the index. Older matches hold fewer channels, and revisions through 2026-10-12
+- **Object counts.** A match is one zip holding 58 files: 57 channel files and
+  the index. Matches from before converter 9.0.7 hold 55 channel files, older
+  ones fewer, and revisions through 2026-10-12
   deliver the files loose, 31 or 43 objects a match, apart from the last few matches of 2026-10-12
   ([archive](/datascience/old/#what-older-revisions-hold)). Read the index rather than assuming a
   channel list.
@@ -154,12 +155,16 @@ Each entry in `channels` has:
 - `available`, on the channels whose data a demo may not carry:
   `bot_takeover`, `bullet_damage`, `hostage_state`, `hostage_vector`,
   `map_ping`, `player_command`, `player_inputs`, `player_round_stats`,
-  `player_sound`, `player_subtick_input`, `rank_update`, `round_facts`,
-  `round_mvp`, `smoke_voxel`, `vote` and `world_object`, and, as `true`, on
+  `player_sound`, `player_subtick_input`, `player_visibility`,
+  `player_visibility_notice`, `rank_update`, `round_facts`, `round_mvp`,
+  `smoke_voxel`, `vote` and `world_object`, and, as `true`, on
   `bomb_defuse`, `other_death` and `player_blind` when they have rows (an empty
   one has no `available` key). `false` means the demo
   didn't carry the data, so the channel is empty for that reason; `true` means
-  it did, though the channel can still be empty when nothing happened.
+  it did, though the channel can still be empty when nothing happened. For
+  `player_visibility` and `player_visibility_notice`, `false` means the match
+  is on a map they aren't computed for ([the spec](./spec.md#player_visibility---telemetry)
+  lists the maps).
   `player_inputs` is `true` on every kind of demo, and `player_sound` on every
   demo that carries the game's sound messages; in matches processed before
   2026-10-12 both were `false` on most demos (see
