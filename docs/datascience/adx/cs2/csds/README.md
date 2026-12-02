@@ -1,4 +1,4 @@
-﻿# PureSkill.gg Competitive CS2 Gameplay
+# PureSkill.gg Competitive CS2 Gameplay
 
 _This data set is hosted as a [product on the AWS Data Exchange][product page]._
 
@@ -6,9 +6,11 @@ Competitive Counter-Strike 2 (CS2)
 match data from matchmaking, FACEIT, and other third-parties.
 Contains full player telemetry and timestamped game events.
 These data are extracted from CS2 replay files called demos.
-Each match is 56 files, collectively called csds:
-55 channel files plus a JSON index object, also named `csds`, that lists them,
-delivered as one zip. Older revisions in the window hold fewer channels, and
+Each match is 58 files, collectively called csds:
+57 channel files plus a JSON index object, also named `csds`, that lists them,
+delivered as one zip. Two channels say who could see whom on every tick and
+when a player reacted to an enemy coming into view. Older revisions in the
+window hold fewer channels, and
 those through 2026-10-12 deliver the files loose, apart from the last few matches of 2026-10-12; the
 [archive](/datascience/old/#what-older-revisions-hold) says what each holds.
 The [CSDS Spec](./spec.md) documents every channel and column.
@@ -86,7 +88,7 @@ This is a standardized CSV file that catalogues all tables and columns in the da
 - DSA - Data Subscriber Agreement.
   Find this in your AWS account under the ADX subscription to this data set.
 - PII - Personally Identifiable Information.
-- channel - One of the 55 data files that combine to make a csds object.
+- channel - One of the 57 data files that combine to make a csds object.
 - csds - The name given to the collection of files extracted from a CS2 demo,
   and also the name of the JSON index object that lists them.
 - demo - The name given to the server-recorded stream of event data from a match of CS2.

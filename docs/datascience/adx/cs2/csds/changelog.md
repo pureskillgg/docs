@@ -25,6 +25,18 @@ The same changes are listed channel by channel on the
   removes personal data; and the publisher, which sends matches to Data
   Exchange.
 
+## 2026-12-02
+
+_Converter 9.0.7 (date provisional)._
+
+**Channels added**
+
+- `player_visibility`, `player_visibility_notice`: Two channels the converter computes itself, from the other channels and each map's collision model. `player_visibility` (telemetry) has a row for every tick, viewer, and enemy whose body walls don't wholly hide, with which of nine body points are clear, the smoke on the line, whether a clear point is in the viewer's view at 4:3 and 16:9 (scopes included), and the viewer's remaining flash blindness; "a line" and "on screen" are formulas over those layers, which pureskillgg-csgo-dsdk 3.7.0's `add_visibility_measures` adds. `player_visibility_notice` (single event) has a row each time an enemy emerges on a viewer's screen, with the angle to the crosshair and when the viewer turned toward the enemy, turned away, and fired at them. Both are computed on 13 maps; on any other, they are empty and `available: false`. See the [spec](./spec.md#player_visibility---telemetry).
+
+**Columns added**
+
+- `header.visibility_map_version`, `header.visibility_source`: `visibility_map_version` names the map geometry `player_visibility` was computed against (`<map_name>/<n>`), and `visibility_source` what it is (`collision_model`). Both strings, null where the channel wasn't computed.
+
 ## 2026-11-22
 
 _Scrubber and converter releases (date provisional)._
