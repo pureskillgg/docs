@@ -121,7 +121,7 @@ csds/
 - **The index object** is JSON compressed with gzip:
   `json.loads(gzip.decompress(open(path, "rb").read()))`.
 - **Object counts.** A match is one zip holding 58 files: 57 channel files and
-  the index. Matches from before converter 9.0.7 hold 55 channel files, older
+  the index. Matches from converter 9.0.6 hold 56 channel files, earlier ones 55, older
   ones fewer, and revisions through 2026-10-12
   deliver the files loose, 31 or 43 objects a match, apart from the last few matches of 2026-10-12
   ([archive](/datascience/old/#what-older-revisions-hold)). Read the index rather than assuming a
@@ -163,7 +163,7 @@ Each entry in `channels` has:
   didn't carry the data, so the channel is empty for that reason; `true` means
   it did, though the channel can still be empty when nothing happened. For
   `player_visibility` and `player_visibility_notice`, `false` means the match
-  is on a map they aren't computed for ([the spec](./spec.md#player_visibility---telemetry)
+  is on a map they aren't computed for, or, rarely, that the computation failed ([the spec](./spec.md#player_visibility---telemetry)
   lists the maps).
   `player_inputs` is `true` on every kind of demo, and `player_sound` on every
   demo that carries the game's sound messages; in matches processed before

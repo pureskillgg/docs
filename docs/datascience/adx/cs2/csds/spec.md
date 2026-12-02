@@ -11,10 +11,11 @@ channel, 57 in all, for 58 files per match, delivered as one zip. The index
 lists the channels, where each one sits, and what columns it declares. Every
 channel file is [Apache Parquet], `header` included.
 
-This document describes the 57 channels published since converter 9.0.7
-(`header.ppp_version`). Matches from 2026-10-16 until then hold 55: all but
-`player_visibility` and `player_visibility_notice`, the two channels the
-converter computes itself. Older
+This document describes the 57 channels of matches from converter 9.0.7 on
+(`header.ppp_version`). Two of them, `player_visibility` and
+`player_visibility_notice`, the converter computes itself: converter 9.0.6
+adds `player_visibility`, and 9.0.7 `player_visibility_notice`. Matches from
+2026-10-16 until then hold the other 55. Older
 revisions in the window hold fewer, as do 4,891 older matches in the 2026-10-17
 revision, and those through 2026-08-02 a different set of 30, described in the [archived spec](/datascience/old/cs2/csds/spec); the
 [archive](/datascience/old/#what-older-revisions-hold) says what each revision holds, and the
@@ -1487,8 +1488,8 @@ counting the shot's own tick.
 Event that triggers this channel: none
 
 The converter computes this channel itself, from `player_vector`,
-`player_status`, `player_blind`, `smoke_voxel`, and the map's geometry; it is
-not read from the demo. From converter 9.0.6.
+`player_status`, `player_blind`, `smoke_voxel`, `grenade_state`, and the map's
+geometry; it is not read from the demo. From converter 9.0.6.
 
 **One row** is one tick, one viewer, and one target, both alive and on
 opposite teams, where at least one of the target's nine body points has no
@@ -1516,7 +1517,9 @@ and later add both measures with
 `add_visibility_measures(player_visibility)`, and
 `visibility_spans(player_visibility, measure="is_on_screen")` gives one row per
 unbroken stretch of ticks: `round`, `viewer_id`, `target_id`, `tick`,
-`end_tick`, `duration`, `max_points_clear`, and `is_head_clear`.
+`end_tick`, `duration`, `max_points_clear`, `is_head_clear`, `viewer_id_fixed`,
+and `target_id_fixed`. `duration` is in seconds at 64 ticks a second; pass
+`tick_rate` for another.
 
 **The nine body points** sit on the target, at heights above its feet. The eye
 height is `view_offset_z`, or `64 - 18 * duck_amount` where a match lacks it.
@@ -1537,12 +1540,14 @@ through the map's collision model, the geometry the game itself uses for
 movement and bullets. Doors, props, and other players' bodies don't block. The
 view is 90 degrees across at 4:3 and 106.26 degrees at 16:9, narrowed by
 `zoom_level` while `player_status.is_scoped`, and with a sniper rifle (AWP,
-SSG 08, SCAR-20, and G3SG1) cut to the scope's lens, a centered circle 0.848
-of the screen's half-height across. Smoke is measured along the straight line
-from the eye to the middle of the clear points, through the smoke cells in
-`smoke_voxel`; `smoke_distance` is null when the match has no smoke data.
-`viewer_blind_seconds` comes from `player_blind`: the `tick` of the last flash
-plus its `blind_duration`.
+SSG 08, SCAR-20, and G3SG1) cut to the scope's lens, a centered circle whose
+radius is 0.848 of the screen's half-height. Smoke is measured along the
+straight line from the eye to the middle of the clear points, through the
+smoke cells in `smoke_voxel`, each smoke from its detonation to its expiry in
+`grenade_state`; `smoke_distance` is null when the match has no smoke data.
+`viewer_blind_seconds` comes from `player_blind`: the most blindness left from
+any flash still in effect, each one's `tick` plus its `blind_duration`, less
+the current tick.
 
 **How well it agrees with the game.** The method was checked against CS2's own
 rendered pictures and against the match data:
@@ -1557,7 +1562,8 @@ rendered pictures and against the match data:
 - Smoke is the weakest layer. Each smoke is modeled at its final shape for its
   whole life, though the game's smoke grows and thins, and HE grenades that
   clear smoke aren't modeled. Against kills the game flags as through smoke, it
-  finds smoke on the line for 74.5%.
+  finds 40 units of smoke or more on the line for 67.5% (and wrongly for 2.1%
+  of other kills), and any smoke at all for 74.5%.
 - Positions are the server's on the tick, not what a player's own screen
   showed.
 
@@ -1566,7 +1572,8 @@ de_anubis, de_cache, de_cbble, de_dust2, de_inferno, de_mirage, de_nuke,
 de_overpass, de_poseidon, de_train, and de_vertigo. On any other map it has no
 rows and its index entry says `available: false`, and `header.visibility_map_version`
 and `header.visibility_source` are null, so "nobody could see anybody" can be
-told from "not measured". Each map's geometry has a version; a match uses the
+told from "not measured". The same happens on a supported map in the rare case
+the computation fails. Each map's geometry has a version; a match uses the
 latest version whose start date is at or before its `header.match_date`, and
 `header.visibility_map_version` names it. A CS2 update that changes a map's
 geometry gets a new version.
@@ -1613,8 +1620,8 @@ Event that triggers this channel: none
 
 The converter computes this channel from
 [`player_visibility`](#player_visibility---telemetry), `player_vector`, and
-`weapon_fire`. From converter 9.0.7. It is available exactly when
-`player_visibility` is.
+`weapon_fire`. From converter 9.0.7. It is available when `player_visibility`
+is, unless its own step failed.
 
 **One row** is a start: the first tick an enemy is on a viewer's screen after
 the enemy emerged. Emerged means the pair had no line for 1.5 seconds before,
@@ -1644,12 +1651,14 @@ died first. A start already within 3 degrees of the crosshair is pre-aimed
 **Read it as reaction, not noticing.** A turn is a lower bound: a viewer who
 notices and holds still isn't counted. Players also turn toward where an enemy
 is about to appear, so in the first 125 milliseconds, too soon for a reaction,
-12.3% of starts already have a turn toward against 8.0% away. On 274 Premier
-matches, 65.4% of the starts the rule applies to have a turn toward the enemy
-within 1.5 seconds, against 42.2% away; the first aimed shot came at a median
-of 531 milliseconds for viewers under 5,000 Premier rating and 422 milliseconds
-at 20,000 and up. Every constant here is fixed: a better rule later would be a
-new channel or new columns.
+12.3% of starts already have a turn toward against 8.0% away. On 46 matches
+on the 13 maps, 65.7% of the starts the rule applies to have a turn toward the
+enemy within 1.5 seconds, against 41.7% away. The rule was worked out on 274
+Premier matches on 7 maps, with any smoke at all breaking a line (65.4% and
+42.2% there, and the 125-millisecond figures above); there the first aimed
+shot came at a median of 531 milliseconds for viewers under 5,000 Premier
+rating and 422 milliseconds at 20,000 and up. Every constant here is fixed: a
+better rule later would be a new channel or new columns.
 
 About 430 rows a match.
 

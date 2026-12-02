@@ -52,7 +52,7 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 
 - **What data does each instance consist of?**
   We extract the data from CS2 demo files with our own processing, and save it
-  as 55 separate channels (fewer in older revisions; the
+  as 57 separate channels (fewer in older revisions; the
   [archive](/datascience/old/#what-older-revisions-hold) says which).
   The collection of these channels for a match is called csds.
   Our open source libraries [dsdk] and [csgo-dsdk] read and work with the csds
