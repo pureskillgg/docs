@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - CS2 spec, data dictionary, changelog, README, Getting the Data, and How It Fits Together: the two channels the converter computes itself, `player_visibility` and `player_visibility_notice`, and `header.visibility_map_version` and `header.visibility_source`, with the body points, the formulas for a line and on screen, the notice rule and its caveats, how well the method agrees with the game, and the map versions. 57 channels and 58 files a match. Dated 2026-12-02 and converter 9.0.7, provisional: both are corrected when the release reaches production.
 
+### Fixed
+
+- CS2 spec and changelog: the csgo-dsdk helpers for `player_visibility` are in pureskillgg-csgo-dsdk 3.6.1, not 3.7.0.
+
 ## 1.0.18
 
 ### Changed
