@@ -490,6 +490,13 @@ From converter 9.0.6, `visibility_map_version` names the map geometry
 `collision_model`, the game's own collision model. Both are null where the
 channel wasn't computed.
 
+`server_region` and `continent` say where the game server was, read from
+`server_name`. `server_region` is the region a Valve server names, such as
+`eu_west`, `london`, or `south_america`, and `continent` is its continent:
+`europe`, `north_america`, `south_america`, `asia`, or `australia`. Both are
+null when the server name gives no region: FACEIT and league servers, and a
+Valve region not yet known to the converter.
+
 | Col Name                   | Type    | Nullable | Origin              | Dependents                                                                                       | Merge Keys |
 | -------------------------- | ------- | -------- | ------------------- | ------------------------------------------------------------------------------------------------ | ---------- |
 | magic                      | string  | False    | replay              |                                                                                                  |            |
@@ -537,6 +544,8 @@ channel wasn't computed.
 | number_of_points           | int64   | True     | calculated          | shape of all data frames                                                                         |            |
 | visibility_map_version     | string  | True     | calculated          | header:map_name, header:match_date                                                               |            |
 | visibility_source          | string  | True     | calculated          | header:map_name, header:match_date                                                               |            |
+| server_region              | string  | True     | calculated          | server_name                                                                                      |            |
+| continent                  | string  | True     | calculated          | server_name                                                                                      |            |
 
 ## hostage_state - multi_event
 

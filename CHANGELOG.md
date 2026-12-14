@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- CS2 spec, data dictionary, and changelog: `header.server_region` and `header.continent`, where the game server was, read from `server_name` (date and converter version provisional).
+
 ## 1.0.19
 
 ### Added

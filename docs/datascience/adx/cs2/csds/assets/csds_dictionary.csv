@@ -212,6 +212,8 @@ providence,VARCHAR,,True,,,,,header,header
 number_of_points,INTEGER,,True,,,,,header,header
 visibility_map_version,VARCHAR,,True,"The map geometry player_visibility was computed against, as <map_name>/<n>. Null where it wasn't computed.",From converter 9.0.6.,,,header,header
 visibility_source,VARCHAR,,True,"What that geometry is: collision_model, the game's own collision model. Null where player_visibility wasn't computed.",From converter 9.0.6.,,,header,header
+server_region,VARCHAR,,True,"The region a Valve server names in server_name, such as eu_west, london, or south_america. Null when the name gives no region: FACEIT and league servers, and a Valve region not yet known to the converter.",,eu_west,,header,header
+continent,VARCHAR,,True,"The continent of server_region: europe, north_america, south_america, asia, or australia. Null when server_region is null or has no known continent.",,europe,,header,header
 round,INTEGER,,False,,,,,hostage_state,multi_event
 tick,INTEGER,,False,,,,,hostage_state,multi_event
 entity_id,INTEGER,,False,The hostage.,Names a hostage within one round; hostages are created again each round.,,,hostage_state,multi_event
