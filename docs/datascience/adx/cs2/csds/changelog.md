@@ -31,7 +31,7 @@ _The converter release after 9.1.1 (date and version provisional)._
 
 **Columns added**
 
-- `header.server_region`, `header.continent`: Where the game server was, read from `server_name`. `server_region` is the region a Valve server names, such as `eu_west`, `london`, or `south_america`, and `continent` is its continent: `europe`, `north_america`, `south_america`, `asia`, or `australia`. Both are strings, null when the server name gives no region: FACEIT and league servers, and a Valve region not yet known to the converter. See the [spec](./spec.md#header---header).
+- `header.server_region`, `header.continent`: Where the game server was, read from `server_name`. Both are strings. `server_region` is the region word in a Valve server's name, such as `eu_west`, `london`, or `south_america`, and null for FACEIT and league servers, whose names give no region. `continent` is its continent: `europe`, `north_america`, `south_america`, `asia`, or `australia`, and null when `server_region` is null or is a Valve region word the converter doesn't know yet. Matches processed before this date don't have them. See the [spec](./spec.md#header---header).
 
 ## 2026-12-02
 
