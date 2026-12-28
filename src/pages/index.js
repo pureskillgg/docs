@@ -17,7 +17,7 @@ const discord = 'https://pureskill.gg/discord'
 const stats = [
   ['Daily', 'new matches every day'],
   ['2 years', 'before a match is archived'],
-  ['55', 'channels per match, all Parquet'],
+  [String(channels.length), 'channels per match, all Parquet'],
   ['$0', 'for the data; you pay AWS for your downloads']
 ]
 

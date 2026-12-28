@@ -29,7 +29,7 @@ The same changes are listed channel by channel on the
 
 ## 2027-01-15
 
-_No release; the data set left aws data exchange (date provisional)._
+_No release; the data set left AWS Data Exchange (date provisional)._
 
 **Delivery**
 
@@ -506,7 +506,7 @@ _Parser 2.7.1._
 
 ## About 2026-01-22
 
-_No release; a change in what cs2 demos carry._
+_No release; a change in what CS2 demos carry._
 
 **Change in CS2 demos**
 
@@ -581,7 +581,7 @@ _Parser 2.4.0 and 2.4.1._
 
 ## About 2024-03-01
 
-_No release; a change in what cs2 demos carry._
+_No release; a change in what CS2 demos carry._
 
 **Change in CS2 demos**
 
