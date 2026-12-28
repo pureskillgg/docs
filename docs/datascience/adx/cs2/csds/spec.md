@@ -15,10 +15,10 @@ This document describes the 57 channels of matches from converter 9.0.7 on
 (`header.ppp_version`). Two of them, `player_visibility` and
 `player_visibility_notice`, the converter computes itself: converter 9.0.6
 adds `player_visibility`, and 9.0.7 `player_visibility_notice`. Matches from
-2026-10-16 until then hold the other 55. Older
-revisions in the window hold fewer, as do 4,891 older matches in the 2026-10-17
-revision, and those through 2026-08-02 a different set of 30, described in the [archived spec](/datascience/old/cs2/csds/spec); the
-[archive](/datascience/old/#what-older-revisions-hold) says what each revision holds, and the
+2026-10-16 until then hold the other 55, and older ones hold fewer. Matches
+processed through 2026-08-02 hold a different set of 30, described in the
+[archived spec](/datascience/old/cs2/csds/spec). The
+[archive](/datascience/old/#what-older-revisions-hold) says what each day holds, and the
 [changelog](./changelog.md) dates every change. Reading each match's index
 object rather than assuming a channel list will keep code working across the
 changes.
@@ -30,14 +30,11 @@ and columns have come and gone, types have changed, and values have been fixed.
 The [changelog](./changelog.md) lists every change by date, and the
 [changelog by channel](./changelog-by-channel.md) lists them channel by channel.
 
-**Known limitation: a revision can straddle a change.** Each change is dated by
-the day (UTC) it reached production, but a match sits in the revision for the
-day it was processed, and a release can land partway through a day. So the
-revision for a change's date can hold matches from both before and after it.
-A revision can also hold other days' matches: until 2026-09-07 one that failed
-to close carried its matches into the next, and
-[Revision Stats](./revision-stats.md) names the later revisions that do. To tell which side
-of a change a match is on, go by the match rather than its revision:
+**Known limitation: a day can straddle a change.** Each change is dated by the
+day (UTC) it reached production, but a match sits in the folder for the day it
+was processed, and a release can land partway through a day. So the folder for a
+change's date can hold matches from both before and after it. To tell which side
+of a change a match is on, go by the match rather than its day:
 `header.rushb_version` and `header.ppp_version` name the parser and converter
 releases that built it.
 

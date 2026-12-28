@@ -4,41 +4,40 @@ sidebar_label: About the archive
 
 # Archive
 
-Older versions of these pages, kept because the retained window still contains
-revisions they describe, and a summary of how those older revisions differ
-from today's. None of the archived pages describes the data set as it is
-published today.
+Older versions of these pages, for matches processed before the current ones,
+and a summary of how those older matches differ from today's. None of the
+archived pages describes the data set as it is published today.
 
-Which page you need depends on the revision, not on when you downloaded it: a
-revision from 2026-08-02 is still retained, still exportable today, and still
-described by the archived spec. If you want to know what is being published
-now, start at [PureSkill.gg Data Science](/datascience/).
+Which page you need depends on the day a match was processed, not on when you
+downloaded it. If you want to know what is being published now, start at
+[PureSkill.gg Data Science](/datascience/).
 
-## What older revisions hold
+## What older matches hold {#what-older-revisions-hold}
 
-The data set keeps revisions from 2025-07-19 on ([Revision Stats] lists them),
-and the older ones differ from today's. A match published today is one zip of
-58 files, 57 channels and the index object, about 15 MB. Older revisions differ
-as follows:
+The days that can be downloaded start on 2026-10-09 ([Matches per Day] lists
+them). Everything before that was delivered through AWS Data Exchange, as one
+revision a day, until January 2027. The table covers those too, for anyone who
+exported them. A match published today is one zip of 58 files, 57 channels and
+the index object, about 15 MB. Older matches differ as follows:
 
-| Revisions                        | How their matches differ from today's                                                                                                                                                                                                                                               |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2025-07-19 to 2026-08-02         | 30 channels, described by the [archived spec](./cs2/csds/spec.md), delivered as 31 loose objects a match, about 35 to 40 MB. The channel files are compressed with GZIP until 2026-07-07 and ZSTD from 2026-07-08.                                                                  |
-| 2026-08-03                       | A mix: some matches have the 30 channels above, the others the 42 below.                                                                                                                                                                                                            |
-| 2026-08-04 to 2026-10-12         | 42 channels, delivered as 43 loose objects a match, about 34 MB. On 2026-10-05 a match is about 26 MB, and from 2026-10-06 about 10 MB, after `player_vector` stopped storing its ten derived columns. Matches processed after 21:22 UTC on 2026-10-12 come as one zip of 43 files. |
-| 2026-10-13 and 2026-10-14        | 42 channels, as one zip of 43 files a match, about 13 MB.                                                                                                                                                                                                                           |
-| 2026-10-15 and 2026-10-16        | Revoked; see the [changelog](/datascience/adx/cs2/csds/changelog).                                                                                                                                                                                                                  |
-| 2026-10-17                       | 2,069 matches with 55 channels (today's but for the two visibility channels), about 22 MB each as in the next row, and 4,891 processed on 2026-10-09 to 2026-10-11 with 42, about 10 MB each.                                                                                       |
-| 2026-10-18 to 2026-11-14         | Files about half again as big as today's, about 22 MB a match, before the tuned encodings of 2026-11-15.                                                                                                                                                                            |
-| 2026-11-15 until converter 9.0.7 | 55 channels, without `player_visibility` and `player_visibility_notice`; 56 from converter 9.0.6, with `player_visibility`.                                                                                                                                                         |
+| Days                             | How their matches differ from today's                                                                                                                                                                                                                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2025-07-19 to 2026-08-02         | 30 channels, described by the [archived spec](./cs2/csds/spec.md), delivered as 31 loose objects a match, about 35 to 40 MB. The channel files are compressed with GZIP until 2026-07-07 and ZSTD from 2026-07-08.                                                                                                                       |
+| 2026-08-03                       | A mix: some matches have the 30 channels above, the others the 42 below.                                                                                                                                                                                                                                                                 |
+| 2026-08-04 to 2026-10-12         | 42 channels, delivered as 43 loose objects a match, about 34 MB. On 2026-10-05 a match is about 26 MB, and from 2026-10-06 about 10 MB, after `player_vector` stopped storing its ten derived columns. Matches processed after 21:22 UTC on 2026-10-12 come as one zip of 43 files, and so do all the ones that can still be downloaded. |
+| 2026-10-13 and 2026-10-14        | 42 channels, as one zip of 43 files a match, about 13 MB.                                                                                                                                                                                                                                                                                |
+| 2026-10-15 and 2026-10-16        | Withdrawn; see the [changelog](/datascience/adx/cs2/csds/changelog).                                                                                                                                                                                                                                                                     |
+| 2026-10-17                       | 55 channels (today's but for the two visibility channels), about 22 MB a match, as in the next row. The Data Exchange revision of that day also held 4,891 matches processed on 2026-10-09 to 2026-10-11.                                                                                                                                |
+| 2026-10-18 to 2026-11-14         | Files about half again as big as today's, about 22 MB a match, before the tuned encodings of 2026-11-15.                                                                                                                                                                                                                                 |
+| 2026-11-15 until converter 9.0.7 | 55 channels, without `player_visibility` and `player_visibility_notice`; 56 from converter 9.0.6, with `player_visibility`.                                                                                                                                                                                                              |
 
 Two more things vary across the window:
 
-- **A revision can hold other days' matches.** Until 2026-09-07, a revision
-  that failed to close carried its matches into the next one. Later, the
-  2026-10-17 revision holds 4,891 matches processed on 2026-10-09 to
-  2026-10-11, and the 2026-11-13 revision, open through a day with no matches,
-  holds those of 2026-11-14.
+- **A Data Exchange revision could hold other days' matches.** Until 2026-09-07,
+  a revision that failed to close carried its matches into the next one. Later,
+  the 2026-10-17 revision held 4,891 matches processed on 2026-10-09 to
+  2026-10-11, and the 2026-11-13 revision held those of 2026-11-14. The bucket's
+  day folders always go by the day a match was processed.
 - **Columns and values changed throughout.** The [changelog] dates every
   change, and each match's `header.rushb_version` and `header.ppp_version`
   name the releases that built it. Read each match's `csds` index object
@@ -63,8 +62,7 @@ still resolve.
 
 - **CS:GO data stopped being produced.** Counter-Strike: Global Offensive was
   replaced by Counter-Strike 2 in September 2023, and the pipeline no longer
-  parses CS:GO demos. There is one AWS Data Exchange product throughout; it
-  carries CS2 data now and retains no CS:GO revisions. Four CS:GO channels have
+  parses CS:GO demos. CS:GO matches are no longer offered. Four CS:GO channels have
   no CS2 equivalent: `item_remove`, `player_action`, `player_fall` and
   `player_interaction`.
 - **CS2 went from 30 channels to 55, then 57.** Fourteen were added in August 2026:
@@ -87,10 +85,10 @@ still resolve.
   longer published on `player_info` or `player_personal`.
 - **The tooling moved.** The tutorial needs Python 3.14 and [uv], not Python 3.9
   and Poetry.
-- **Revisions are kept for one to two years.** Those more than about a year old
-  are revoked and emptied in a batch about once a year, most recently in July 2026. The archived pages say old data is deleted "at our discretion", which
-  understates how regular the pruning now is.
+- **The data set left AWS Data Exchange.** Since January 2027 approved AWS
+  accounts [download it from an S3 bucket](/datascience/adx/cs2/csds/getting-the-data).
+  A match can be downloaded for about two years.
 
-[revision stats]: /datascience/adx/cs2/csds/revision-stats
+[matches per day]: /datascience/adx/cs2/csds/revision-stats
 [changelog]: /datascience/adx/cs2/csds/changelog
 [uv]: https://docs.astral.sh/uv/

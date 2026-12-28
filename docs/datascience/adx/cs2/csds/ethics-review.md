@@ -73,8 +73,8 @@ with.
 ### Deletion
 
 The data set carries no names or account ids, so it can't be searched for a
-particular person. A published revision is never edited; it stays as published
-until it is pruned, and subscribers keep the copies they export.
+particular person. A published match stays as published for about two years, and
+people keep the copies they download.
 
 ### Our internal copy
 
@@ -88,9 +88,9 @@ This is the most serious concern we found. The data set records where each
 player was aiming on every tick and, in matches whose demos carry them, which
 buttons they pressed. That is the kind of data someone could use to train a
 cheat that imitates human play.
-The data set may not be used to develop, train or test cheats. We approve each
-subscription by hand, ask what it is for, and turn down any we think could
-serve cheating.
+The data set may not be used to develop, train, or test cheats. We approve each
+request by hand, ask what it is for, and turn down any we think could serve
+cheating. Everyone who gets access has to agree to that rule.
 
 ### Who benefits
 

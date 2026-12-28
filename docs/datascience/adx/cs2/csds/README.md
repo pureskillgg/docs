@@ -1,7 +1,5 @@
 # PureSkill.gg Competitive CS2 Gameplay
 
-_This data set is hosted as a [product on the AWS Data Exchange][product page]._
-
 Competitive Counter-Strike 2 (CS2)
 match data from matchmaking, FACEIT, and other third-parties.
 Contains full player telemetry and timestamped game events.
@@ -9,13 +7,12 @@ These data are extracted from CS2 replay files called demos.
 Each match is 58 files, collectively called csds:
 57 channel files plus a JSON index object, also named `csds`, that lists them,
 delivered as one zip. Two channels say who could see whom on every tick and
-when a player reacted to an enemy coming into view. Older revisions in the
-window hold fewer channels, and
-those through 2026-10-12 deliver the files loose, apart from the last few matches of 2026-10-12; the
-[archive](/datascience/old/#what-older-revisions-hold) says what each holds.
+when a player reacted to an enemy coming into view. Older matches hold fewer
+channels; the [archive](/datascience/old/#what-older-revisions-hold) says what
+each day holds.
 The [CSDS Spec](./spec.md) documents every channel and column.
-New here? The [Quickstart](./quickstart.md) goes from subscribing to a first
-query, and [Getting the Data](./getting-the-data.md) explains how the data is
+New here? The [Quickstart](./quickstart.md) goes from asking for access to
+a first query, and [Getting the Data](./getting-the-data.md) explains how the data is
 delivered.
 
 Please visit **[docs.pureskill.gg/datascience][datascience docs]**
@@ -28,8 +25,8 @@ The data is licensed under [CC BY-NC-SA 4.0][cc by-nc-sa 4.0]:
 you may not use it for commercial purposes, you must attribute PureSkill.gg,
 and you must share any derived work under the same license.
 
-Subscribing on AWS Data Exchange also means accepting the Data Subscriber Agreement (DSA),
-which is on the [Product Page] under the Usage section.
+To get access you also promise not to try to identify anyone in the data, and not
+to use it to develop, train, or test cheats.
 
 ## Attribution
 
@@ -52,9 +49,9 @@ FPS Critic Inc., owner of PureSkill.gg, is not liable for any AWS costs you incu
 ## Gaining Access
 
 We want to understand your amazing project and help you get up and running with the data set.
-When you [subscribe to this data product][product page], we will need to approve your subscription request.
-Please outline your use case in the request and allow a few days for review.
-We may send a follow up email before confirming your request.
+[Email us your AWS account ID and your use case](./getting-the-data.md#access),
+and allow a few days for review.
+We may ask a question or two before we approve it.
 
 Once approved, you can access the developer channels on [Discord], just let us know your Discord username.
 
@@ -84,9 +81,6 @@ This is a standardized CSV file that catalogues all tables and columns in the da
 ## Glossary
 
 - [AWS] - Amazon Web Services.
-- [ADX] - AWS Data Exchange.
-- DSA - Data Subscriber Agreement.
-  Find this in your AWS account under the ADX subscription to this data set.
 - PII - Personally Identifiable Information.
 - channel - One of the 57 data files that combine to make a csds object.
 - csds - The name given to the collection of files extracted from a CS2 demo,
@@ -106,7 +100,6 @@ The [Datasheet](./datasheet.md) answers the questions of
 was collected and processed, and how it is maintained.
 
 [cc by-nc-sa 4.0]: https://creativecommons.org/licenses/by-nc-sa/4.0/
-[product page]: https://aws.amazon.com/marketplace/pp/prodview-v3o7zrt6okwmo
 [discord]: https://pureskill.gg/discord
 [website]: https://pureskill.gg/
 [youtube]: https://www.youtube.com/channel/UCmgWqRfvuX94XwbuN9CEu_A
@@ -117,7 +110,6 @@ was collected and processed, and how it is maintained.
 [email]: mailto:contact@pureskill.gg
 [datasheets for datasets]: https://arxiv.org/abs/1803.09010
 [aws]: https://aws.amazon.com/
-[adx]: https://aws.amazon.com/data-exchange
 [cs2]: https://store.steampowered.com/app/730/
 [faceit]: https://www.faceit.com/
 [steam]: https://steamcommunity.com/
