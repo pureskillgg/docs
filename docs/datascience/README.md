@@ -1,5 +1,5 @@
 ---
-description: Free, tick-level Counter-Strike 2 match data for research and development, what the data set holds, how to get it from AWS Data Exchange, and how to read it.
+description: Free, tick-level Counter-Strike 2 match data for research and development, what the data set holds, how to get it, and how to read it.
 ---
 
 # PureSkill.gg Data Science
@@ -12,18 +12,17 @@ The [PureSkill.gg Competitive Gameplay Data Set] contains
 Counter-Strike 2 (CS2) match data from matchmaking, FACEIT, and other
 third-parties.
 Contains full player telemetry and timestamped game events.
-A new revision is published every day. Each match is one zip of 58 files: 57
-channel files plus an index object. Older revisions in the window hold fewer
-channels, and those through 2026-10-12 deliver the files loose, apart from the last few matches of 2026-10-12; the
-[archive](/datascience/old/#what-older-revisions-hold) says what each holds.
+New matches are added every day. Each match is one zip of 58 files: 57 channel
+files plus an index object. Older matches hold fewer channels; the
+[archive](/datascience/old/#what-older-revisions-hold) says what each day holds.
 
 The data set carried Counter-Strike: Global Offensive (CS:GO) data until CS2
-replaced the game in 2023. Those revisions are no longer retained. The
+replaced the game in 2023. Those matches are no longer offered. The
 [archive](./old/) keeps the pages that described them.
 
 ### How can I get started?
 
-Start with the [Quickstart]: it takes you from an approved subscription to a
+Start with the [Quickstart]: it takes you from approved access to a
 query over a day of matches, in Python. [Getting the Data] explains how the
 data is delivered and laid out.
 
@@ -51,32 +50,32 @@ and you must use the same license for any derived work.
 ### Does it cost money?
 
 The data set is released for free, however, the process
-of exporting the data will incur standard AWS fees
-for using the cloud provider's storage and bandwidth.
+of downloading the data will incur standard AWS fees
+for using the cloud provider's bandwidth.
 
 See the [Cost FAQ](#cost-faq) for details.
 
 ### How long is the data kept?
 
-At least a year. A revision is published each day, and revisions more than
-about a year old are revoked and emptied in a batch about once a year, most
-recently in July 2026. So the data set holds a window of one to two years
-rather than a growing archive: about a year just after a prune, growing until
-the next. On 2026-11-21 it held 447 daily revisions, from 2025-07-19 to
-2026-11-20.
+About two years. After that, a match moves to an archive that can't be downloaded
+from. The data starts on 2026-10-09: earlier matches were delivered through AWS
+Data Exchange, and are no longer offered.
 
-If you need a particular stretch of time, export it rather than assuming it
-will still be there. Pruned revisions are archived for our own records. If you
-have a good reason to need one back, [contact us][email] and we may be able to
-restore it.
+If you need a particular stretch of time, download it rather than assuming it
+will still be there. If you have a good reason to need an older match,
+[contact us][email] and we may be able to restore it.
 
-### Why do I need to subscribe?
+### Why do I need to ask for access?
 
-The [AWS Data Exchange], which is the cloud platform hosting the data set,
-requires users to subscribe for access to hosted data products.
-On subscribing, you accept AWS's Data Subscriber Agreement; the data itself is
-licensed under [CC BY-NC-SA 4.0].
-The subscription to PureSkill.gg data is always free.
+We want to know what the data is used for, and we turn down anything that could
+help someone cheat. [Asking for access][access] also means agreeing not to try to
+identify anyone in the data. Access is always free.
+
+### Is the data set still on AWS Data Exchange?
+
+No. AWS is closing Data Exchange down, so in January 2027 the data set moved to an
+Amazon S3 bucket of our own. If you were subscribed, your AWS account already has
+access: see [Getting the Data].
 
 ### Are you selling my data?
 
@@ -117,7 +116,7 @@ We want to help you and get your feedback!
   It is also the tutorial.
 - **[Data Science Developer Kit (DSDK)][dsdk]:**
   Python library for working with the data.
-  Read csds, create tomes, access data from the ADX, and more.
+  Read csds, create tomes, and more.
 - **[CS:GO Data Science Developer Kit (CSGO DSDK)][csgo-dsdk]:**
   Python library with tools specific to Counter-Strike data science.
   The name predates CS2; it is the right library for CS2 data.
@@ -191,11 +190,11 @@ data is stored as [Apache Parquet] with additional metadata in [JSON].
 > Parquet is available in multiple languages including Java, C++, Python, etc...
 
 If you want to use another language, [Getting the Data] describes the files:
-each match's index object is gzipped JSON, every channel is a Parquet file, and
-newer revisions deliver each match as a plain zip of them.
+each match is a plain zip of an index object, which is gzipped JSON, and one
+Parquet file per channel.
 Tomes, economical views of the data tailored for specific analyses, are more
 Parquet and JSON files, and you build them yourself from data you have
-exported.
+downloaded.
 
 ## Cost FAQ
 
@@ -203,53 +202,40 @@ exported.
 
 _FPS Critic Inc., owner of PureSkill.gg, is not liable for any AWS costs you incur._
 
-[Step 7 of the tutorial] can help you estimate your costs.
-We provide the measurements below for convenience,
+You pay AWS for each request and for each GB you download. We pay for storing the
+data. We provide the measurements below for convenience,
 but we do not guarantee their accuracy or applicability to your AWS account.
 
-Measured on the production data set on 2026-11-21:
+Measured on 2026-12-28, at AWS's list price of $0.09 a GB for data leaving AWS:
 
-| What                      | How big                                                                                                                                                              |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One match                 | about 15 MB, one zip of 58 files from converter 9.0.7 (56 from 2026-11-15 until then); older matches differ ([archive](/datascience/old/#what-older-revisions-hold)) |
-| One recent daily revision | usually 400 to 650 matches, one object a match; about 6 to 10 GB since 2026-11-15, 11 to 15 GB before; a backlog makes a few days bigger                             |
-| The whole retained window | 447 daily revisions, 74,334 matches, 2.04 TB; [Revision Stats][revision stats] has each day's size and count                                                         |
+| What           | How big                               | Downloading it once |
+| -------------- | ------------------------------------- | ------------------- |
+| One match      | about 13 to 16 MB, one zip            | well under a cent   |
+| One recent day | about 90 to 1,700 matches; 1 to 28 GB | $0.10 to $2.50      |
+| All of it      | 48,076 matches, 0.86 TB               | about $80           |
 
-Exporting from the AWS Data Exchange writes those objects into an S3 bucket you
-own, so you pay per object written and then for storing them. Pulling them out
-of AWS afterwards adds data transfer. Check the current [S3 pricing] for your
-region before starting a large export; the object count matters as much as the
-byte count. From the 2026-10-13 revision on, each match comes as one zip, so a
-match is one object instead of 31 or 43; the bytes are about the same, since
-the zip stores its files as they are and adds only a few KB of headers.
+- **Requests are a small part.** A match is one object, and 1,000 downloads cost
+  less than a cent.
+- **Inside AWS us-east-1, the transfer is free.** Work on the data from a machine
+  in that region and you skip the $0.09 a GB.
+- **Matches older than 60 days** sit in a cheaper storage class that charges $0.01
+  a GB to read, which may be added to your bill.
+
+[Matches per Day] has each day's size. Check the current [S3 pricing] before a
+large download.
 
 ### How should I optimize my costs?
 
-The data set is structured to help you control and optimize your costs.
-It is split into daily revisions which may be exported individually. In
-revisions through 2026-10-12 the data within a match is split by channel, so
-you can take only the channels you need; from 2026-10-13 a match is one zip, which
-cuts the objects you pay for to one a match but comes whole.
-
-Consider these steps:
-
-1. AWS has a free tier which
-   may reduce or eliminate the cost to get started.
-2. **Skip `player_vector` and `player_status` unless you need per-tick
-   telemetry.** `player_vector` alone is about 9 MB of a recent match's 15 MB;
-   every other channel put together is about 6 MB. On revisions of loose files,
-   leaving the two out cuts the bytes by two thirds or more, though the object
-   count barely changes. A zipped match carries them, and you can delete them
-   after unzipping.
-3. Estimate how much data you actually need by starting with one day.
-   Remember that one revision is one day worth of data.
-4. Be careful when exporting a large number of revisions at once.
-   You might go over the free tier part-way through the export process
-   and have difficulty stopping the jobs.
-   We recommend you limit each export batch to one month intervals.
-5. Once you have exported the data, build a [tome][dsdk] from it. A tome is a
-   slice of features across many matches, small enough to keep around, and the
-   tutorial covers making one.
+1. **Start with one day,** and work out how much data you need from there.
+2. **Download to a machine in us-east-1** if you need a lot of it.
+3. **Download each match once.** `aws s3 sync` skips the files you already have, so
+   keep the zips until you are done with the download.
+4. **Skip `player_vector` and `player_status` unless you need per-tick
+   telemetry.** A match comes whole, but you can delete them after unzipping.
+   `player_vector` alone is about 9 MB of a recent match's 15 MB.
+5. **Build a [tome][dsdk] from what you downloaded.** A tome is a slice of
+   features across many matches, small enough to keep around, and the
+   [Quickstart] makes one.
 
 ### Where can I get financial support?
 
@@ -262,16 +248,15 @@ Consider these steps:
   If not, talk to your AWS account manager and they may help you get some credits.
 - Talk to us. We can't promise financial support, but we can brainstorm a solution together.
 
-[step 7 of the tutorial]: https://github.com/pureskillgg/makenew-pyskill/blob/master/notebooks/tutorial/7%20-%20Getting%20csds%20data%20from%20the%20ADX.ipynb
 [pureskill.gg competitive gameplay data set]: ./adx/cs2/csds/
 [tutorial]: https://github.com/pureskillgg/makenew-pyskill/blob/master/README.rst#-start-with-the-tutorial
 [quickstart]: ./adx/cs2/csds/quickstart.md
 [getting the data]: ./adx/cs2/csds/getting-the-data.md
 [cc by-nc-sa 4.0]: https://creativecommons.org/licenses/by-nc-sa/4.0/
-[aws data exchange]: https://aws.amazon.com/data-exchange/
+[access]: ./adx/cs2/csds/getting-the-data.md#access
 [anonymization]: https://github.com/pureskillgg/csgo-dsdk/blob/master/pureskillgg_csgo_dsdk/scrubber/scrub_pii.py
 [pii removal]: ./adx/cs2/csds/pii-removal.md
-[revision stats]: ./adx/cs2/csds/revision-stats.md
+[matches per day]: ./adx/cs2/csds/revision-stats.md
 [email]: mailto:contact@pureskill.gg
 [apache parquet]: https://parquet.apache.org/
 [json]: https://www.json.org/

@@ -40,9 +40,8 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
   [PII Removal](./pii-removal.md).
 
 - **How many instances are there in total?**
-  Each daily revision holds the matches processed that day, with a few
-  exceptions. [Revision Stats](./revision-stats.md) gives the matches, objects
-  and size of every revision, and names the exceptions.
+  Each day folder holds the matches processed that day.
+  [Matches per Day](./revision-stats.md) gives the number and size of each.
 
 - **Does the dataset contain all possible instances or is it a sample of instances from a larger set?**
   It holds every match PureSkill.gg processed successfully; matches that failed
@@ -52,7 +51,7 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 
 - **What data does each instance consist of?**
   We extract the data from CS2 demo files with our own processing, and save it
-  as 57 separate channels (fewer in older revisions; the
+  as 57 separate channels (fewer in older matches; the
   [archive](/datascience/old/#what-older-revisions-hold) says which).
   The collection of these channels for a match is called csds.
   Our open source libraries [dsdk] and [csgo-dsdk] read and work with the csds
@@ -182,10 +181,8 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 
 - **Over what timeframe was the data collected?**
   Collection began 2021-12-01 and continues daily.
-  Revisions more than about a year old are revoked and emptied in a batch about
-  once a year, most recently in July 2026, so the data you can export reaches
-  back between one and two years: on 2026-11-21 the oldest exportable revision
-  was from 2025-07-19.
+  The data you can download starts on 2026-10-09, and a match stays for about two
+  years.
 
 - **Were any ethical review processes conducted?**
   Yes. In October 2026 an AI agent reviewed the data set's ethics and FPS
@@ -266,15 +263,15 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 - **Is there anything about the composition of the dataset or the way it was collected and preprocessed/cleaned/labeled that might impact future uses?**
   Yes. The data changes over time: channels and columns are added and removed,
   types change, and values are fixed, as the [changelog](./changelog.md) lists.
-  A revision can hold matches from both sides of a change, and old revisions
-  are pruned. Read each match's `csds` index object and `header.ppp_version`
+  A day can hold matches from both sides of a change. Read each match's `csds` index object and `header.ppp_version`
   rather than assuming one schema.
 
 - **Are there tasks for which the dataset should not be used?**
   It should not be used in any manner that is against the license, including but not limited to commercial use and releasing transformed data without attribution.
-  Subscribers should not attempt to identify any player's Steam ID or online identities,
+  Nobody with access may try to identify any player's Steam ID or online identities,
   or to download the source demo file.
-  It may not be used to develop, train or test cheats.
+  It may not be used to develop, train, or test cheats.
+  Everyone agrees to both when they [ask for access](./getting-the-data.md#access).
 
 ## Distribution
 
@@ -282,14 +279,13 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
   The dataset was created using AWS tooling and it will remain there for distribution.
 
 - **How will the dataset be distributed?**
-  The data will be distributed on the ADX.
+  Approved AWS accounts [download it](./getting-the-data.md) from an Amazon S3 bucket.
   The license, [CC BY-NC-SA 4.0][cc by-nc-sa 4.0], permits sharing modified versions of the dataset under the same license.
 
 - **When will the dataset be distributed?**
-  It has been distributed since 2022-05-17, through a one-month subscription
-  that renews automatically, with a new revision published every day.
-  Revisions carried CS:GO data until Counter-Strike 2 replaced the game in 2023;
-  every revision still retained carries CS2 data.
+  It has been distributed since 2022-05-17, and new matches are added every day.
+  Until January 2027 it was a product on AWS Data Exchange, which AWS is closing
+  down. It carried CS:GO data until Counter-Strike 2 replaced the game in 2023.
 
 - **Will the dataset be distributed under a copyright or other intellectual property license, and/or under applicable terms of use?**
   Yes, under the
@@ -319,24 +315,20 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 
 - **If the dataset relates to people, are there applicable limits on the retention of the data
   associated with the instances?**
-  Yes. Revisions are revoked and emptied once they are more than about a year
-  old. Pruning runs in a batch about once a year, so a revision stays
-  exportable for one to two years; the next answer has the details.
+  Yes. A match can be downloaded for about two years after it is processed; the
+  next answer has the details.
 
 - **Will older versions of the dataset continue to be supported/hosted/maintained?**
-  Revisions are kept for at least about a year. Those older than that are
-  revoked and emptied in a batch about once a year, most recently in July
-  2026, so a revision can stay exportable for up to about two years. On
-  2026-11-21 the 447
-  exportable revisions covered 2025-07-19 to 2026-11-20. Download what you need
-  rather than assuming a revision will still be there later.
-  Pruned revisions are archived for our own records. If you have a good reason
-  to need one back, [contact us][email] and we may be able to restore it.
+  A match can be downloaded for about two years, and then moves to an archive that
+  can't be downloaded from. Matches from before 2026-10-09 were delivered through
+  AWS Data Exchange and are no longer offered. Download what you need rather than
+  assuming it will still be there later. If you have a good reason to need an
+  older match, [contact us][email] and we may be able to restore it.
 
 - **If others want to extend/augment/build on/contribute to the dataset, is there a mechanism for them to do so?**
   Please email [contact@pureskill.gg][email] or reach out on [Discord]
   if you want to extend the provided csds files in any manner.
-  Subscribers are free to release transformations under the license's terms.
+  You are free to release transformations under the license's terms.
 
 [cc by-nc-sa 4.0]: https://creativecommons.org/licenses/by-nc-sa/4.0/
 [discord]: https://pureskill.gg/discord

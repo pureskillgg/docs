@@ -15,15 +15,25 @@ The same changes are listed channel by channel on the
 [changelog by channel](./changelog-by-channel.md).
 
 - **Dates** are the day (UTC) a change reached production. A match sits in
-  the revision for the day it was processed, so the revision for a change's
-  date can hold matches from both before and after it. See
+  the folder for the day it was processed, so the folder for a change's date
+  can hold matches from both before and after it. See
   [Changes over time](./spec.md#changes-over-time) in the spec.
+- **Revisions** are how AWS Data Exchange delivered the data until January
+  2027, one a day.
 - **About** marks a date known only roughly.
 - **Releases** name the part of the pipeline that changed: the parser, which
   reads the demo (its version is in `header.rushb_version`); the converter,
   which builds the channels (`header.ppp_version`); the scrubber, which
-  removes personal data; and the publisher, which sends matches to Data
-  Exchange.
+  removes personal data; and the publisher, which puts each match in the
+  bucket.
+
+## 2027-01-15
+
+_No release; the data set left aws data exchange (date provisional)._
+
+**Delivery**
+
+- The data set is downloaded from PureSkill.gg's own Amazon S3 bucket, and is no longer on AWS Data Exchange, which AWS is closing down. The files and their keys are unchanged. The bucket holds the matches processed from 2026-10-09 on, except the two days withdrawn on 2026-11-21; earlier ones are no longer offered. Access now also means agreeing not to try to identify anyone in the data, and not to use it to build cheats. [Getting the Data](./getting-the-data.md) says how to ask and how to download.
 
 ## 2026-12-13
 

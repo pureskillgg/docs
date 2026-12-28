@@ -1,68 +1,113 @@
 ---
 sidebar_label: Getting the Data
 sidebar_position: 0.7
-description: Access, daily revisions, exporting, the file layout and the index object.
+description: Asking for access, day folders, downloading, the file layout, and the index object.
 ---
 
 # Getting the Data
 
-How the data set is delivered, from subscribing to reading the files. The
+How the data set is delivered, from asking for access to reading the files. The
 [Quickstart](./quickstart.md) walks through the same steps for one day.
 
 ## Access
 
-The data set is a free product on AWS Data Exchange. Subscribe on the
-[product page]; we review each request, which takes a few days. Subscribing
-means agreeing to the Data Subscriber Agreement (DSA). The data itself is
-licensed under [CC BY-NC-SA 4.0][license].
+The data set is free, and it sits in an Amazon S3 bucket that approved AWS
+accounts can download from. You need an [AWS account]. To ask for access,
+email [contact@pureskill.gg][email] with this filled in:
 
-Once approved, the data set appears in the AWS Data Exchange console under
-**Entitled data**, in the **us-east-1** region, as
-`pureskillgg-csgo-production-dataexchange-csds-0`. Its **Data set ID** is
-what the export functions below take.
+```text
+AWS account ID (12 digits):
+Name:
+Organization, school, or "personal":
+What I plan to do with the data:
 
-## Revisions
+I accept the CC BY-NC-SA 4.0 license. I won't try to identify anyone in the
+data, and I won't use it to develop, train, or test cheats.
+```
 
-- **One revision a day.** A revision opens at 00:00 UTC and collects every
-  match processed that UTC day. It is published when the next one opens. Its
-  comment is the moment it was created, which is how the export functions
-  pick revisions by date.
-- **Processed, not played.** A match sits in the revision for the day it was
-  processed, which can differ from the day it was played. A revision that gets
-  no matches all day stays open into the next day and takes that day's matches
-  too.
-- **Pruned once a year.** Revisions more than about a year old are revoked and
-  emptied in a batch about once a year, so the window runs from one to two
-  years. Revoked revisions still appear in the revision list but can't be
-  exported. [Revision Stats](./revision-stats.md) lists what each revision
-  holds.
+The account ID is under your account name at the top right of the AWS console,
+or run `aws sts get-caller-identity`. We read every request, which takes a few
+days, and reply when your account is in.
 
-## Exporting
+The data is licensed under [CC BY-NC-SA 4.0][license]. The two promises at the
+end of the request are conditions of access, on top of the license.
 
-Data Exchange delivers a revision by writing its objects into an S3 bucket you
-own. The [dsdk] library wraps the calls:
+:::note[Moved from AWS Data Exchange]
 
-| Function                                                                                     | What it does                                                                                                           |
-| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `export_multiple_adx_dataset_revisions_to_s3(bucket, data_set_id, start_date=…, end_date=…)` | Exports every revision created from `start_date` up to, not including, `end_date`.                                     |
-| `export_single_adx_dataset_revision_to_s3(bucket, data_set_id, revision_id)`                 | Exports one revision; the latest one if `revision_id` is left out.                                                     |
-| `enable_auto_exporting_adx_dataset_revisions_to_s3(bucket, data_set_id)`                     | Exports each new revision as it is published, until `disable_auto_exporting_adx_dataset_revisions_to_s3(data_set_id)`. |
-| `download_adx_dataset_revision(root_path, data_set_id, revision_id)`                         | Downloads a revision straight to disk, one object at a time, and unzips zipped matches. Slow for a whole day.          |
-| `extract_adx_zips(root_path, delete_zips=False)`                                             | Unzips every match zip under a folder into the loose layout, for revisions you exported to S3 and synced down.         |
-| `get_adx_dataset_revisions(data_set_id, start_date=…, end_date=…)`                           | Lists the revisions created in a date range.                                                                           |
+Until January 2027 the data set was a product on AWS Data Exchange, which AWS is
+closing down. If you were subscribed then, your AWS account already has access
+to the bucket, on the same two conditions. The files and their keys are
+unchanged.
 
-They use [boto3]'s credentials and default region, so set the region to
-us-east-1. Each export keeps every object's own key, as the
-[File layout](#file-layout) shows; pass `prefix=` to put the keys under a
-folder. In the console, a revision's export to Amazon S3 does the same when
-its key pattern is `${Asset.Name}`.
+:::
 
-**Permissions.** The AWS identity that exports needs `dataexchange:GetDataSet`,
-`ListDataSetRevisions`, `GetRevision`, `CreateJob`, `StartJob` and `GetJob`,
-plus `ListRevisionAssets` to download to disk, and `CreateEventAction`,
-`ListEventActions` and `DeleteEventAction` to turn auto-export on and off.
-It also needs `s3:PutObject` on the bucket. Auto-export writes as Data
-Exchange itself, so the bucket's policy must allow that:
+## Day folders
+
+Everything is in one bucket, in **us-east-1**:
+
+```text
+s3://pureskillgg-csgo-production-dataexchange-csds-final-0/csds/YYYY/MM/DD/<id>.zip
+```
+
+- **One folder a day.** A folder holds the matches processed that UTC day, and
+  each match appears a few minutes after it is processed.
+  [Matches per Day](./revision-stats.md) lists how many each folder holds.
+- **Processed, not played.** A match can be processed on a later day than it was
+  played.
+- **From 2026-10-09 on.** Earlier matches aren't offered any more.
+- **Two days are withdrawn.** 2026-10-15 and 2026-10-16 can't be downloaded; the
+  [changelog](./changelog.md#2026-11-21) says why. Their files still show in a
+  listing, so leave the two folders out when you download all of October.
+- **For about two years.** After that a match moves to an archive that can't be
+  downloaded from.
+
+## Downloading
+
+**You pay AWS for your own downloads.** The bucket is a [Requester Pays] bucket,
+so every request has to say you accept the charge. Without that, S3 answers
+`403 Forbidden`. The [Cost FAQ](../../../README.md#cost-faq) says how much it is.
+
+With the [AWS CLI], add `--request-payer requester`:
+
+```shell
+BUCKET=pureskillgg-csgo-production-dataexchange-csds-final-0
+
+# See what a day holds
+aws s3 ls s3://$BUCKET/csds/2026/12/20/ --request-payer requester
+
+# Download a day
+aws s3 sync s3://$BUCKET/csds/2026/12/20/ data/csds/2026/12/20/ --request-payer requester
+
+# Download a month
+aws s3 sync s3://$BUCKET/csds/2026/11/ data/csds/2026/11/ --request-payer requester
+
+# Download all of October 2026, without the two withdrawn days
+aws s3 sync s3://$BUCKET/csds/2026/10/ data/csds/2026/10/ --request-payer requester \
+  --exclude "15/*" --exclude "16/*"
+```
+
+`sync` skips what you already have, so running it again picks up where it
+stopped. Keep the `csds/YYYY/MM/DD` part of the path: the libraries find a
+match's files by it.
+
+With [boto3], pass `RequestPayer="requester"` to each call:
+
+```python
+import boto3
+
+s3 = boto3.client("s3", region_name="us-east-1")
+bucket = "pureskillgg-csgo-production-dataexchange-csds-final-0"
+
+page = s3.list_objects_v2(
+    Bucket=bucket, Prefix="csds/2026/12/20/", RequestPayer="requester"
+)
+key = page["Contents"][0]["Key"]
+s3.download_file(bucket, key, "match.zip", ExtraArgs={"RequestPayer": "requester"})
+```
+
+**Permissions.** We let your account in, and your account decides which of its
+users and roles may use that. An administrator already can. Anyone else needs
+this policy:
 
 ```json
 {
@@ -70,30 +115,29 @@ Exchange itself, so the bucket's policy must allow that:
   "Statement": [
     {
       "Effect": "Allow",
-      "Principal": { "Service": "dataexchange.amazonaws.com" },
-      "Action": ["s3:PutObject", "s3:PutObjectAcl"],
-      "Resource": "arn:aws:s3:::your-bucket/*",
-      "Condition": {
-        "StringEquals": { "aws:SourceAccount": "your-account-id" }
-      }
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::pureskillgg-csgo-production-dataexchange-csds-final-0"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::pureskillgg-csgo-production-dataexchange-csds-final-0/csds/*"
     }
   ]
 }
 ```
 
-**Cost.** The [Cost FAQ](../../../README.md#cost-faq) has the sizes and how to
-keep the bill down. A bucket in us-east-1 avoids transfer charges between
-regions.
-
 ## File layout
 
-Each match comes as **one zip**; revisions through 2026-10-12 deliver its files
-loose instead, apart from the last few matches of 2026-10-12 ([archive](/datascience/old/#what-older-revisions-hold)). Both unpack to the same layout:
+Each match comes as **one zip**. If you exported older matches from AWS Data
+Exchange, those through 2026-10-12 came as loose files instead
+([archive](/datascience/old/#what-older-revisions-hold)). Both unpack to the
+same layout:
 
 ```text
 csds/
   2026/10/07/            the UTC day the match was processed
-    <id>.zip             newer revisions: the whole match, one object
+    <id>.zip             the whole match, one object
     <id>/                one folder per match, named by its public id
       csds               the index object: gzipped JSON
       bomb_action        one Parquet file per channel
@@ -106,8 +150,7 @@ csds/
   `csds/YYYY/MM/DD/<id>/bomb_action`, …), stored without recompression, so
   each is byte for byte the loose file. Unzipping it in the folder that holds
   `csds/` rebuilds the layout above. dsdk's `extract_adx_zips(root_path)` does
-  that for every zip under a folder, and `download_adx_dataset_revision` does
-  it for you. Any zip tool or Python's `zipfile` opens one, and a single
+  that for every zip under a folder. Any zip tool or Python's `zipfile` opens one, and a single
   channel can be read without unpacking the rest.
 - **Keys** of the loose files are `csds/YYYY/MM/DD/<id>/<channel>`, with no
   file extensions. Keep the whole key when you download or unzip: the
@@ -121,11 +164,9 @@ csds/
 - **The index object** is JSON compressed with gzip:
   `json.loads(gzip.decompress(open(path, "rb").read()))`.
 - **Object counts.** A match is one zip holding 58 files: 57 channel files and
-  the index. Matches from converter 9.0.6 hold 56 channel files, earlier ones 55, older
-  ones fewer, and revisions through 2026-10-12
-  deliver the files loose, 31 or 43 objects a match, apart from the last few matches of 2026-10-12
-  ([archive](/datascience/old/#what-older-revisions-hold)). Read the index rather than assuming a
-  channel list.
+  the index. Matches from converter 9.0.6 hold 56 channel files, and earlier ones
+  fewer ([archive](/datascience/old/#what-older-revisions-hold)). Read the index
+  rather than assuming a channel list.
 
 ### The index object
 
@@ -181,8 +222,10 @@ Each entry in `channels` has:
   except for matches uploaded by hand, where it is when they were processed.
   The date in the key is always when the match was processed.
 
-[product page]: https://aws.amazon.com/marketplace/pp/prodview-v3o7zrt6okwmo
+[aws account]: https://aws.amazon.com/free/
+[aws cli]: https://aws.amazon.com/cli/
+[email]: mailto:contact@pureskill.gg
+[requester pays]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html
 [license]: https://creativecommons.org/licenses/by-nc-sa/4.0/
-[dsdk]: https://github.com/pureskillgg/dsdk
 [boto3]: https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html
 [apache parquet]: https://parquet.apache.org/

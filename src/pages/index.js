@@ -7,8 +7,7 @@ import styles from './index.module.css'
 
 const cx = (...names) => names.filter(Boolean).join(' ')
 
-const productPage =
-  'https://aws.amazon.com/marketplace/pp/prodview-v3o7zrt6okwmo'
+const gettingTheData = '/datascience/adx/cs2/csds/getting-the-data'
 const tutorial =
   'https://github.com/pureskillgg/makenew-pyskill/blob/master/README.rst#-start-with-the-tutorial'
 const quickstart = '/datascience/adx/cs2/csds/quickstart'
@@ -16,22 +15,22 @@ const dsdk = 'https://github.com/pureskillgg/dsdk'
 const discord = 'https://pureskill.gg/discord'
 
 const stats = [
-  ['Daily', 'a new revision every day'],
-  ['1 to 2 years', 'of daily revisions kept'],
+  ['Daily', 'new matches every day'],
+  ['2 years', 'before a match is archived'],
   ['55', 'channels per match, all Parquet'],
-  ['$0', 'for the data; you pay AWS for storage']
+  ['$0', 'for the data; you pay AWS for your downloads']
 ]
 
 const steps = [
   {
-    title: 'Subscribe on AWS',
-    body: 'Request the free data set on AWS Data Exchange and tell us about your project. Approval takes a few days.',
-    label: 'Product page',
-    to: productPage
+    title: 'Ask for access',
+    body: 'Email us your AWS account ID and tell us about your project. Approval takes a few days.',
+    label: 'How to ask',
+    to: gettingTheData + '#access'
   },
   {
     title: 'Follow the Quickstart',
-    body: 'Export a day to S3, load a match in Python and run a first query over the day, step by step.',
+    body: 'Download a day, load a match in Python and run a first query over the day, step by step.',
     label: 'Quickstart',
     to: quickstart
   },
@@ -71,7 +70,7 @@ const explore = [
   },
   {
     title: 'Getting the Data',
-    body: 'Daily revisions, exporting, the file layout and the index object.',
+    body: 'Asking for access, day folders, downloading, and the file layout.',
     to: '/datascience/adx/cs2/csds/getting-the-data'
   },
   {
@@ -146,14 +145,14 @@ function Hero() {
           <p className={styles.lead}>
             Competitive Counter-Strike 2 matches from matchmaking and FACEIT,
             parsed from the demos into Parquet: every player&apos;s position and
-            view angle, every kill, grenade and round event. A new revision
-            lands on AWS Data Exchange every day, with names, Steam IDs and chat
-            removed or replaced.
+            view angle, every kill, grenade, and round event. New matches are
+            added every day, with names, Steam IDs, and chat removed or
+            replaced.
           </p>
           <div className={styles.buttons}>
             <Link
               className='button button--primary button--lg'
-              to={productPage}
+              to={gettingTheData}
             >
               Get the data →
             </Link>
@@ -235,7 +234,7 @@ export default function Home() {
   return (
     <Layout
       title='Free CS2 match data for research'
-      description='Free, tick-level Counter-Strike 2 match data on AWS Data Exchange: every player position, view angle, kill, grenade and round event, published daily.'
+      description='Free, tick-level Counter-Strike 2 match data for research: every player position, view angle, kill, grenade, and round event, published daily.'
     >
       <Hero />
       <main>

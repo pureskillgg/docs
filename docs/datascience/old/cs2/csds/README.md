@@ -10,22 +10,28 @@ This is the CS2 data set page as it stood on 2024-02-24. It is internally
 inconsistent about how many files a match is, saying 31 above and 33 in the
 glossary; 31 was the right answer at the time.
 
-It describes revisions through 2026-08-02, which are still retained and can
-still be exported today, so which page you need depends on the revision rather
-than on when you downloaded it. A match processed from 2026-08-04 has 42
-channels, and one processed from 2026-10-16 has 55, covered by the current
-[Competitive CS2 Gameplay](/datascience/adx/cs2/csds/) page; the
-[archive](/datascience/old/#what-older-revisions-hold) says what each revision holds.
+It describes matches processed through 2026-08-02. A match processed from
+2026-08-04 has 42 channels, and one processed from 2026-10-16 has 55, covered by
+the current [Competitive CS2 Gameplay](/datascience/adx/cs2/csds/) page; the
+[archive](/datascience/old/#what-older-revisions-hold) says what each day holds.
 
 Its "approximately 60,000 matches of CS2 with ~250 added each day" came from
 the CS:GO page and can't have been true of CS2 then: CS2 data began on
-2023-11-05, and 111 days at about 250 a day is under 30,000. For the revisions
-still held, [Revision Stats](/datascience/adx/cs2/csds/revision-stats) has
-measured counts.
+2023-11-05, and 111 days at about 250 a day is under 30,000. For the days
+that can still be downloaded, [Matches per Day](/datascience/adx/cs2/csds/revision-stats)
+has measured counts.
 
 :::
 
-_This data set is hosted as a [product on the AWS Data Exchange][product page]._
+:::note[No longer on AWS Data Exchange]
+
+This page describes the data set as it was delivered through AWS Data Exchange,
+until January 2027. To get the data now, see
+[Getting the Data](/datascience/adx/cs2/csds/getting-the-data).
+
+:::
+
+_This data set was hosted as a product on the AWS Data Exchange._
 
 Competitive Counter-Strike 2 (CS2)
 match data from matchmaking, FACEIT, and other third-parties.
