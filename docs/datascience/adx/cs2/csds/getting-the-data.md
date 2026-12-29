@@ -52,9 +52,10 @@ Three smaller sets are in Google Drive folders. Tick the ones you want on the
 | February 2024 | 4,440 CS2 matches, processed on February 1 to 7 and 12 to 25 |
 | December 2021 | 1,367 CS:GO matches, from December 1 and 2                   |
 
-The two older sets have a folder per match with a file per channel, not a zip.
-The [archive](/datascience/old/#what-older-revisions-hold) says how older matches
-differ from today's.
+The two older sets have a folder per match with a file per channel, not a zip,
+and fewer channels than today's matches. Archived specs describe them:
+[CS2](/datascience/old/cs2/csds/spec) for February 2024, and
+[CS:GO](/datascience/adx/csgo/csds/spec) for December 2021.
 
 The rest of this page is about the bucket.
 
