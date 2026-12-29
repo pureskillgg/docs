@@ -9,8 +9,8 @@ slug: /datascience/adx/csgo/csds/
 
 No new CS:GO data is produced. Counter-Strike: Global Offensive was replaced by
 Counter-Strike 2 in September 2023, and the pipeline stopped parsing CS:GO demos
-once the last of them had been processed. CS:GO matches are no longer offered,
-and the data set is no longer on AWS Data Exchange. This page is kept for people
+once the last of them had been processed. Of the CS:GO matches, only two days from December 2021 are still offered,
+[on Google Drive](/datascience/adx/cs2/csds/getting-the-data#on-google-drive), and the data set is no longer on AWS Data Exchange. This page is kept for people
 working with CS:GO data they already hold. The current page is
 [Competitive CS2 Gameplay](/datascience/adx/cs2/csds/).
 

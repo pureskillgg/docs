@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The data set is downloaded from our own S3 bucket instead of AWS Data Exchange, which AWS is closing down. Getting the Data, the Quickstart, the FAQ, the Cost FAQ, the datasheet, and the home page say how to ask for access, how to download, and what it costs. The changelog entry is dated 2026-12-29, the day the bucket opened to the subscribers.
+- The data set is downloaded from our own S3 bucket instead of AWS Data Exchange, which AWS is closing down. Getting the Data, the Quickstart, the FAQ, the Cost FAQ, the datasheet, and the home page say how to ask for access with a form, how to download, and what it costs. The changelog entry is dated 2026-12-29, the day the bucket opened to the subscribers.
+- Getting the Data lists three smaller sets on Google Drive, from October 2026, February 2024, and December 2021. The pages that said older matches are no longer offered now point to them.
 - Revision Stats is now Matches per Day, counted from the bucket's day folders. Its address is unchanged.
 
 ## 1.0.19
