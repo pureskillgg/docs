@@ -21,7 +21,8 @@ in the [access request form][form]. It asks for:
 - which data you want: the bucket, or one of the sets
   [on Google Drive](#on-google-drive);
 - your AWS account ID, which is 12 digits. It's under your account name at the
-  top right of the AWS console, or run `aws sts get-caller-identity`.
+  top right of the AWS console, or run `aws sts get-caller-identity`;
+- a Gmail address, for the Google Drive sets.
 
 You also accept the license, which means non-commercial use and credit to
 PureSkill.gg, and agree not to try to identify anyone in the data, and not to use
@@ -44,13 +45,13 @@ unchanged.
 ## On Google Drive
 
 Three smaller sets are in Google Drive folders. Tick the ones you want on the
-[form], and give a Gmail address for us to share the folder with.
+[form], and we share the folder with your Gmail address.
 
-| Set           | What it holds                                                |
-| ------------- | ------------------------------------------------------------ |
-| October 2026  | CS2 matches from October 2026                                |
-| February 2024 | 4,440 CS2 matches, processed on February 1 to 7 and 12 to 25 |
-| December 2021 | 1,367 CS:GO matches, from December 1 and 2                   |
+| Set           | What it holds                                                           |
+| ------------- | ----------------------------------------------------------------------- |
+| October 2026  | CS2 matches, processed on October 9 to 14 and 17 to 23, and November 30 |
+| February 2024 | 4,440 CS2 matches, processed on February 1 to 7 and 12 to 25            |
+| December 2021 | 1,367 CS:GO matches, from December 1 and 2                              |
 
 The two older sets have a folder per match with a file per channel, not a zip,
 and fewer channels than today's matches. Archived specs describe them:
