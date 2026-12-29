@@ -49,7 +49,7 @@ FPS Critic Inc., owner of PureSkill.gg, is not liable for any AWS costs you incu
 ## Gaining Access
 
 We want to understand your amazing project and help you get up and running with the data set.
-[Email us your AWS account ID and your use case](./getting-the-data.md#access),
+[Fill in the access request form](./getting-the-data.md#access),
 and allow a few days for review.
 We may ask a question or two before we approve it.
 

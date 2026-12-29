@@ -14,8 +14,8 @@ downloaded it. If you want to know what is being published now, start at
 
 ## What older matches hold {#what-older-revisions-hold}
 
-The days that can be downloaded start on 2026-10-09 ([Matches per Day] lists
-them). Everything before that was delivered through AWS Data Exchange, as one
+The bucket's day folders start on 2026-10-09 ([Matches per Day] lists them), and
+two small older sets are [on Google Drive](/datascience/adx/cs2/csds/getting-the-data#on-google-drive). Earlier matches were delivered through AWS Data Exchange, as one
 revision a day, until December 2026. The table covers those too, for anyone who
 exported them. A match published today is one zip of 58 files, 57 channels and
 the index object, about 15 MB. Older matches differ as follows:
@@ -62,7 +62,7 @@ still resolve.
 
 - **CS:GO data stopped being produced.** Counter-Strike: Global Offensive was
   replaced by Counter-Strike 2 in September 2023, and the pipeline no longer
-  parses CS:GO demos. CS:GO matches are no longer offered. Four CS:GO channels have
+  parses CS:GO demos. Of the CS:GO matches, only two days from December 2021 are still offered, [on Google Drive](/datascience/adx/cs2/csds/getting-the-data#on-google-drive). Four CS:GO channels have
   no CS2 equivalent: `item_remove`, `player_action`, `player_fall` and
   `player_interaction`.
 - **CS2 went from 30 channels to 55, then 57.** Fourteen were added in August 2026:

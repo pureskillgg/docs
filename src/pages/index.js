@@ -24,7 +24,7 @@ const stats = [
 const steps = [
   {
     title: 'Ask for access',
-    body: 'Email us your AWS account ID and tell us about your project. Approval takes a few days.',
+    body: 'Fill in a short form with your AWS account ID and your project. Approval takes a few days.',
     label: 'How to ask',
     to: gettingTheData + '#access'
   },

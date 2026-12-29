@@ -17,7 +17,8 @@ files plus an index object. Older matches hold fewer channels; the
 [archive](/datascience/old/#what-older-revisions-hold) says what each day holds.
 
 The data set carried Counter-Strike: Global Offensive (CS:GO) data until CS2
-replaced the game in 2023. Those matches are no longer offered. The
+replaced the game in 2023. Of those matches, only two days from
+December 2021 are still offered, [on Google Drive](/datascience/adx/cs2/csds/getting-the-data#on-google-drive). The
 [archive](./old/) keeps the pages that described them.
 
 ### How can I get started?
@@ -59,7 +60,7 @@ See the [Cost FAQ](#cost-faq) for details.
 
 About two years. After that, a match moves to an archive that can't be downloaded
 from. The data starts on 2026-10-09: earlier matches were delivered through AWS
-Data Exchange, and are no longer offered.
+Data Exchange, and only two small sets [on Google Drive](/datascience/adx/cs2/csds/getting-the-data#on-google-drive) are still offered.
 
 If you need a particular stretch of time, download it rather than assuming it
 will still be there. If you have a good reason to need an older match,

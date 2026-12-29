@@ -12,25 +12,25 @@ How the data set is delivered, from asking for access to reading the files. The
 ## Access
 
 The data set is free, and it sits in an Amazon S3 bucket that approved AWS
-accounts can download from. You need an [AWS account]. To ask for access,
-email [contact@pureskill.gg][email] with this filled in:
+accounts can download from. You need an [AWS account]. To ask for access, fill
+in the [access request form][form]. It asks for:
 
-```text
-AWS account ID (12 digits):
-Name:
-Organization, school, or "personal":
-What I plan to do with the data:
+- your name, a contact email address, and your organization, school, or
+  "personal";
+- what you plan to do with the data;
+- which data you want: the bucket, or one of the sets
+  [on Google Drive](#on-google-drive);
+- your AWS account ID, which is 12 digits. It's under your account name at the
+  top right of the AWS console, or run `aws sts get-caller-identity`.
 
-I accept the CC BY-NC-SA 4.0 license. I won't try to identify anyone in the
-data, and I won't use it to develop, train, or test cheats.
-```
+You also accept the license, which means non-commercial use and credit to
+PureSkill.gg, and agree not to try to identify anyone in the data, and not to use
+it to develop, train, or test cheats. We read every request, which takes a few
+days, and email you when you're in.
 
-The account ID is under your account name at the top right of the AWS console,
-or run `aws sts get-caller-identity`. We read every request, which takes a few
-days, and reply when your account is in.
-
-The data is licensed under [CC BY-NC-SA 4.0][license]. The two promises at the
-end of the request are conditions of access, on top of the license.
+The data is licensed under [CC BY-NC-SA 4.0][license]. The promises not to
+identify anyone and not to build cheats are conditions of access, on top of the
+license.
 
 :::note[Moved from AWS Data Exchange]
 
@@ -40,6 +40,23 @@ to the bucket, on the same two conditions. The files and their keys are
 unchanged.
 
 :::
+
+## On Google Drive
+
+Three smaller sets are in Google Drive folders. Tick the ones you want on the
+[form], and give a Gmail address for us to share the folder with.
+
+| Set           | What it holds                                                |
+| ------------- | ------------------------------------------------------------ |
+| October 2026  | CS2 matches from October 2026                                |
+| February 2024 | 4,440 CS2 matches, processed on February 1 to 7 and 12 to 25 |
+| December 2021 | 1,367 CS:GO matches, from December 1 and 2                   |
+
+The two older sets have a folder per match with a file per channel, not a zip.
+The [archive](/datascience/old/#what-older-revisions-hold) says how older matches
+differ from today's.
+
+The rest of this page is about the bucket.
 
 ## Day folders
 
@@ -54,7 +71,8 @@ s3://pureskillgg-csgo-production-dataexchange-csds-final-0/csds/YYYY/MM/DD/<id>.
   [Matches per Day](./revision-stats.md) lists how many each folder holds.
 - **Processed, not played.** A match can be processed on a later day than it was
   played.
-- **From 2026-10-09 on.** Earlier matches aren't offered any more.
+- **From 2026-10-09 on.** Of the earlier matches, only the two older sets
+  [on Google Drive](#on-google-drive) are still offered.
 - **Two days are withdrawn.** 2026-10-15 and 2026-10-16 can't be downloaded; the
   [changelog](./changelog.md#2026-11-21) says why. Their files still show in a
   listing, so leave the two folders out when you download all of October.
@@ -224,7 +242,7 @@ Each entry in `channels` has:
 
 [aws account]: https://aws.amazon.com/free/
 [aws cli]: https://aws.amazon.com/cli/
-[email]: mailto:contact@pureskill.gg
+[form]: https://forms.gle/PqN7bEoZwWkdnjSb7
 [requester pays]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html
 [license]: https://creativecommons.org/licenses/by-nc-sa/4.0/
 [boto3]: https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html

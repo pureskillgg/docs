@@ -12,9 +12,9 @@ depth, and the [CSDS Spec](./spec.md) lists every channel and column.
 
 ## 1. Ask for access
 
-[Email us your AWS account ID and what you plan to do with the
-data](./getting-the-data.md#access). We read each request, which takes a few
-days, and reply when your account is in.
+[Fill in the access request form](./getting-the-data.md#access) with your AWS
+account ID and what you plan to do with the data. We read each request, which
+takes a few days, and email you when your account is in.
 
 ## 2. Install
 

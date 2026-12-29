@@ -33,7 +33,7 @@ _No release; the data set left AWS Data Exchange._
 
 **Delivery**
 
-- The data set is downloaded from PureSkill.gg's own Amazon S3 bucket, and is no longer on AWS Data Exchange, which AWS is closing down. The files and their keys are unchanged. The bucket holds the matches processed from 2026-10-09 on, except the two days withdrawn on 2026-11-21; earlier ones are no longer offered. Access now also means agreeing not to try to identify anyone in the data, and not to use it to build cheats. [Getting the Data](./getting-the-data.md) says how to ask and how to download.
+- The data set is downloaded from PureSkill.gg's own Amazon S3 bucket, and is no longer on AWS Data Exchange, which AWS is closing down. The files and their keys are unchanged. The bucket holds the matches processed from 2026-10-09 on, except the two days withdrawn on 2026-11-21. Of the earlier ones, only two small sets [on Google Drive](./getting-the-data.md#on-google-drive) are still offered. Access now also means agreeing not to try to identify anyone in the data, and not to use it to build cheats. [Getting the Data](./getting-the-data.md) says how to ask and how to download.
 
 ## 2026-12-13
 

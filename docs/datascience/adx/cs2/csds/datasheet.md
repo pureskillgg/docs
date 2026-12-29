@@ -321,7 +321,8 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 - **Will older versions of the dataset continue to be supported/hosted/maintained?**
   A match can be downloaded for about two years, and then moves to an archive that
   can't be downloaded from. Matches from before 2026-10-09 were delivered through
-  AWS Data Exchange and are no longer offered. Download what you need rather than
+  AWS Data Exchange, and only two small sets
+  [on Google Drive](./getting-the-data.md#on-google-drive) are still offered. Download what you need rather than
   assuming it will still be there later. If you have a good reason to need an
   older match, [contact us][email] and we may be able to restore it.
 
