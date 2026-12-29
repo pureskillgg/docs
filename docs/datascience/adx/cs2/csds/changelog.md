@@ -18,8 +18,8 @@ The same changes are listed channel by channel on the
   the folder for the day it was processed, so the folder for a change's date
   can hold matches from both before and after it. See
   [Changes over time](./spec.md#changes-over-time) in the spec.
-- **Revisions** are how AWS Data Exchange delivered the data until January
-  2027, one a day.
+- **Revisions** are how AWS Data Exchange delivered the data until December
+  2026, one a day.
 - **About** marks a date known only roughly.
 - **Releases** name the part of the pipeline that changed: the parser, which
   reads the demo (its version is in `header.rushb_version`); the converter,
@@ -27,9 +27,9 @@ The same changes are listed channel by channel on the
   removes personal data; and the publisher, which puts each match in the
   bucket.
 
-## 2027-01-15
+## 2026-12-29
 
-_No release; the data set left AWS Data Exchange (date provisional)._
+_No release; the data set left AWS Data Exchange._
 
 **Delivery**
 

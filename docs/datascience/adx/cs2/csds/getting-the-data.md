@@ -34,7 +34,7 @@ end of the request are conditions of access, on top of the license.
 
 :::note[Moved from AWS Data Exchange]
 
-Until January 2027 the data set was a product on AWS Data Exchange, which AWS is
+Until December 2026 the data set was a product on AWS Data Exchange, which AWS is
 closing down. If you were subscribed then, your AWS account already has access
 to the bucket, on the same two conditions. The files and their keys are
 unchanged.

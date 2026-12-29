@@ -284,7 +284,7 @@ _Based on [Datasheets for Datasets]._ This page answers its questions for the
 
 - **When will the dataset be distributed?**
   It has been distributed since 2022-05-17, and new matches are added every day.
-  Until January 2027 it was a product on AWS Data Exchange, which AWS is closing
+  Until December 2026 it was a product on AWS Data Exchange, which AWS is closing
   down. It carried CS:GO data until Counter-Strike 2 replaced the game in 2023.
 
 - **Will the dataset be distributed under a copyright or other intellectual property license, and/or under applicable terms of use?**

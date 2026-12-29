@@ -73,7 +73,7 @@ identify anyone in the data. Access is always free.
 
 ### Is the data set still on AWS Data Exchange?
 
-No. AWS is closing Data Exchange down, so in January 2027 the data set moved to an
+No. AWS is closing Data Exchange down, so in December 2026 the data set moved to an
 Amazon S3 bucket of our own. If you were subscribed, your AWS account already has
 access: see [Getting the Data].
 
