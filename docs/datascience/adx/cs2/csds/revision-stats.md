@@ -9,7 +9,7 @@ description: Matches and size of each day folder of the CS2 data set.
 # Matches per Day
 
 What each day folder of the data set holds, counted from the bucket on
-2026-12-28: 48,076 matches over 77 days, 0.86 TB.
+2026-12-29: 48,247 matches over 78 days, 0.86 TB.
 
 A match is in the folder of the day (UTC) it was processed, which can be later
 than the day it was played. The number of matches in a day varies a lot: a
@@ -29,6 +29,7 @@ it.
 
 | Day        | Matches | Size (GB) | Size per match (MB) | Data change                                                                      |
 | ---------- | ------: | --------: | ------------------: | -------------------------------------------------------------------------------- |
+| 2026-12-28 |     171 |      2.46 |                14.4 |                                                                                  |
 | 2026-12-27 |     175 |      2.34 |                13.4 |                                                                                  |
 | 2026-12-26 |     118 |      1.57 |                13.3 |                                                                                  |
 | 2026-12-25 |      97 |      1.29 |                13.3 |                                                                                  |

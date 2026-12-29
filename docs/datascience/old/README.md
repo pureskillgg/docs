@@ -16,7 +16,7 @@ downloaded it. If you want to know what is being published now, start at
 
 The days that can be downloaded start on 2026-10-09 ([Matches per Day] lists
 them). Everything before that was delivered through AWS Data Exchange, as one
-revision a day, until January 2027. The table covers those too, for anyone who
+revision a day, until December 2026. The table covers those too, for anyone who
 exported them. A match published today is one zip of 58 files, 57 channels and
 the index object, about 15 MB. Older matches differ as follows:
 
@@ -85,7 +85,7 @@ still resolve.
   longer published on `player_info` or `player_personal`.
 - **The tooling moved.** The tutorial needs Python 3.14 and [uv], not Python 3.9
   and Poetry.
-- **The data set left AWS Data Exchange.** Since January 2027 approved AWS
+- **The data set left AWS Data Exchange.** Since December 2026 approved AWS
   accounts [download it from an S3 bucket](/datascience/adx/cs2/csds/getting-the-data).
   A match can be downloaded for about two years.
 

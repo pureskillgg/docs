@@ -26,7 +26,7 @@ has measured counts.
 :::note[No longer on AWS Data Exchange]
 
 This page describes the data set as it was delivered through AWS Data Exchange,
-until January 2027. To get the data now, see
+until December 2026. To get the data now, see
 [Getting the Data](/datascience/adx/cs2/csds/getting-the-data).
 
 :::
