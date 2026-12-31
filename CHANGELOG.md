@@ -5,17 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.22
 
-### Added
+### Changed
 
-- CS2 spec, data dictionary, and changelog: `header.server_region` and `header.continent`, where the game server was, read from `server_name` (date and converter version provisional).
+- Build and test on Node.js 26 instead of 22.
+
+## 1.0.21
 
 ### Changed
 
 - The data set is downloaded from our own S3 bucket instead of AWS Data Exchange, which AWS is closing down. Getting the Data, the Quickstart, the FAQ, the Cost FAQ, the datasheet, and the home page say how to ask for access with a form, how to download, and what it costs. The changelog entry is dated 2026-12-29, the day the bucket opened to the subscribers.
 - Getting the Data lists three smaller sets on Google Drive, from October 2026, February 2024, and December 2021. The pages that said older matches are no longer offered now point to them.
 - Revision Stats is now Matches per Day, counted from the bucket's day folders. Its address is unchanged.
+
+## 1.0.20
+
+### Added
+
+- CS2 spec, data dictionary, and changelog: `header.server_region` and `header.continent`, where the game server was, read from `server_name` (date and converter version provisional).
 
 ## 1.0.19
 
